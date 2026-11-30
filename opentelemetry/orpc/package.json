@@ -3,10 +3,10 @@
     "start": "node --env-file=.env -r newrelic -r ./otel.js index.js"
   },
   "dependencies": {
-    "@opentelemetry/instrumentation": "^0.222.0",
-    "@orpc/otel": "^1.13.6",
-    "@orpc/server": "^1.13.6",
-    "fastify": "^5.8.1",
-    "newrelic": "^14.5.1"
+    "@opentelemetry/instrumentation": "^0.301.2",
+    "@orpc/otel": "^1.17.2",
+    "@orpc/server": "^1.17.2",
+    "fastify": "^5.12.8",
+    "newrelic": "^14.13.0"
   }
 }
