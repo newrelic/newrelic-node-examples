@@ -1,0 +1,22 @@
+{
+  "name": "openai-agents-example",
+  "version": "1.0.0",
+  "description": "",
+  "main": "chat.js",
+  "type": "module",
+  "engines": {
+    "node": ">=22.17.0"
+  },
+  "scripts": {
+    "start": "node --env-file .env -r newrelic chat.js",
+    "start:debug": "node --inspect-brk --env-file .env -r newrelic chat.js",
+    "start:no-agent": "node --env-file .env chat.js"
+  },
+  "author": "'",
+  "license": "ISC",
+  "dependencies": {
+    "@openai/agents": "^0.23.1",
+    "newrelic": "^14.14.0",
+    "zod": "^4.6.7"
+  }
+}
