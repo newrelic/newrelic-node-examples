@@ -28,6 +28,7 @@ The `update-example` [Claude Code](https://docs.claude.com/en/docs/claude-code/o
 2. Sign in to GitHub with `gh auth login`. You need write access to this repository, because the skill pushes its branch to `origin`.
 3. Use the current Node.js LTS.
 4. Make your New Relic license key available, either by exporting `NEW_RELIC_LICENSE_KEY` or by putting it in the app's `.env` (copy `env.sample`).
+5. Start Docker Desktop and sign in. Apps that list `services` in their `smoke-test.json` (such as Postgres or Mongo) run them with `docker compose`. On New Relic machines, Docker Desktop requires you to sign in with an account in the `newrelic` organization. If you aren't signed in, image pulls fail with `Sign in to continue using Docker Desktop` and the smoke test can't start the app's services.
 
 ### Run it
 

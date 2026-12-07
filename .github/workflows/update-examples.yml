@@ -1,0 +1,85 @@
+name: Update Examples
+
+# Runs the update-example Claude skill on every example app that has a
+# smoke-test.json. Each app gets its own job, which opens a PR with the
+# upgrade or an issue if the upgrade breaks the app.
+
+on:
+  # TODO: add a schedule (e.g. cron: '17 6 1 * *' for monthly) once manual runs work.
+  workflow_dispatch:
+    inputs:
+      app:
+        description: 'App directory to update (default: every app with a smoke-test.json)'
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  list-apps:
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.list.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: List apps with a smoke-test.json
+        id: list
+        env:
+          APP: ${{ inputs.app }}
+        run: |
+          if [ -n "$APP" ]; then
+            if [ ! -f "$APP/smoke-test.json" ]; then
+              echo "::error::$APP has no smoke-test.json"
+              exit 1
+            fi
+            apps=$(jq -cn --arg app "$APP" '[$app]')
+          else
+            # Apps whose recipe has ci=skip can't be tested, so they don't
+            # get a job.
+            apps=$(find . -name smoke-test.json -not -path '*/node_modules/*' | sort \
+              | while read -r f; do
+                  [ "$(jq -r .ci "$f")" = skip ] || dirname "${f#./}"
+                done | jq -Rsc 'split("\n") | map(select(length > 0))')
+          fi
+          echo "apps=$apps" >> "$GITHUB_OUTPUT"
+
+  update:
+    needs: list-apps
+    if: needs.list-apps.outputs.apps != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        app: ${{ fromJson(needs.list-apps.outputs.apps) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js lts/*
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Update ${{ matrix.app }}
+        env:
+          APP: ${{ matrix.app }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NEW_RELIC_LICENSE_KEY: ${{ secrets.NEW_RELIC_LICENSE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        # Runs the skill by name, so it gets the skill's own allowed-tools
+        # (including docker compose for apps with services), the same as a
+        # local run with update-all.sh.
+        run: |
+          claude -p "/update-example $APP" \
+            --max-budget-usd 5 \
+            --output-format text

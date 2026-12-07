@@ -1,0 +1,15 @@
+{
+  "start": "npm start",
+  "ready": "Waiting for messages",
+  "run": ["npm run produce"],
+  "expect": "Received",
+  "agent_logs": ["consumer.log", "producer.log"],
+  "port": null,
+  "env_file": [".env-c", ".env-p"],
+  "secrets": ["NEW_RELIC_LICENSE_KEY"],
+  "routes": [],
+  "optional_routes": [],
+  "services": ["rabbitmq"],
+  "ci": "worker",
+  "notes": "npm start runs an AMQP consumer with no HTTP server, and npm run produce sends it one message and exits. Start RabbitMQ first with docker compose up -d rabbitmq (host port 5673). The consumer and producer load .env-c and .env-p, which log the agent to consumer.log and producer.log."
+}
