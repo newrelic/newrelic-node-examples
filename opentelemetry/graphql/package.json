@@ -20,8 +20,8 @@
     "node": ">=22.16.0"
   },
   "dependencies": {
-    "@opentelemetry/instrumentation": "^0.223.2",
-    "@opentelemetry/instrumentation-graphql": "^0.71.0",
+    "@opentelemetry/instrumentation": "^0.302.0",
+    "@opentelemetry/instrumentation-graphql": "^0.74.1",
     "apollo-server": "^3.13.0",
     "express": "^5.3.0",
     "express-graphql": "^0.12.0",
