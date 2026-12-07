@@ -13,9 +13,10 @@
     "node": ">=18"
   },
   "dependencies": {
-    "@opentelemetry/instrumentation": "^0.222.0",
-    "@opentelemetry/instrumentation-amqplib": "^0.69.0",
-    "amqplib": "^2.2.0",
-    "newrelic": "^14.5.1"
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/instrumentation": "^0.302.0",
+    "@opentelemetry/instrumentation-amqplib": "^0.73.1",
+    "amqplib": "^2.4.3",
+    "newrelic": "^14.14.0"
   }
 }
