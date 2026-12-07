@@ -25,9 +25,9 @@ If a span is missing a required attribute, the agent falls back to a generic rul
 ## Examples
 
 * [instrument](./instrument): A simple job queue instrumented with `INTERNAL` spans. Shows how to time library methods and use `context.bind` to keep queued callbacks in the transaction that scheduled them.
-* [instrumentDatastore](./instrumentDatastore): A toy datastore instrumented with `CLIENT` spans and database attributes.
-* [instrumentWebframework](./instrumentWebframework): A hypothetical web framework instrumented with `SERVER` spans.
-* [instrumentMessages](./instrumentMessages): A toy messaging library instrumented with `PRODUCER` and `CONSUMER` spans.
+* [instrument-datastore](./instrument-datastore): A toy datastore instrumented with `CLIENT` spans and database attributes.
+* [instrument-web-framework](./instrument-web-framework): A hypothetical web framework instrumented with `SERVER` spans.
+* [instrument-messages](./instrument-messages): A toy messaging library instrumented with `PRODUCER` and `CONSUMER` spans.
 
 ## Getting started
 
