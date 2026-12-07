@@ -22,6 +22,31 @@ exports.config = {
     level: 'trace'
   },
   /**
+   * Exclude the following libraries from agent instrumentation.
+   * If `opentelemetry` is enabled, these libraries will be
+   * instrumented by OpenTelemetry instead.
+   */
+  instrumentation: {
+    knex: {
+      enabled: false
+    },
+    http: {
+      enabled: false
+    },
+    express: {
+      enabled: false
+    },
+    router: {
+      enabled: false
+    },
+    pg: {
+      enabled: false
+    },
+    undici: {
+      enabled: false
+    }
+  },
+  /**
    * When true, all request headers except for those listed in attributes.exclude
    * will be captured for all traces, unless otherwise specified in a destination's
    * attributes include/exclude lists.
@@ -30,9 +55,12 @@ exports.config = {
   /**
    * The below is required to enable the OpenTelemetry bridge.
    */
-  opentelemetry_bridge: {
+  opentelemetry: {
     enabled: true,
     traces: {
+      enabled: true
+    },
+    metrics: {
       enabled: true
     }
   },

@@ -1,4 +1,4 @@
-# OpenTelemetry Bridge GraphQL Instrumentation Example
+# Hybrid Agent GraphQL Instrumentation Example
 
 ## Example Application
 
@@ -7,7 +7,7 @@ This example shows how to use 2 popular graphql servers
 - [Apollo GraphQL](https://www.npmjs.com/package/apollo-server)
 - [GraphQL HTTP Server Middleware](https://www.npmjs.com/package/express-graphql)
 
-and the New Relic Node agent's OpenTelemetry bridge to instrument a simple Node.js application.
+and the New Relic Node.js [Hybrid Agent](../README.md) to instrument a simple Node.js application.
 
 This instrumentation should work with any graphql server as it instruments graphql directly.
 
@@ -44,10 +44,10 @@ Unless specified otherwsie, all shell commands should be executed within this ex
 
 ## Instrumenting your GraphQL App
 
-If you already have a GraphQL application that you would like to instrument with our agent's OpenTelemetry bridge, here are the steps that you need to do:
+If you already have a GraphQL application that you would like to instrument with the Hybrid Agent, here are the steps that you need to do:
 
 1. Install `newrelic` normally. Please refer to our [installation docs](https://docs.newrelic.com/docs/apm/agents/nodejs-agent/installation-configuration/install-nodejs-agent/) if you need help.
-1. In your `newrelic.js` file, enable OpenTelemetry bridge w/ traces. inside `exports.config`:
+1. In your `newrelic.js` file, enable the Hybrid Agent with traces inside `exports.config`:
    ```javascript
    exports.config = {
         // ...

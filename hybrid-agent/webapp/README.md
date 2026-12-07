@@ -1,8 +1,8 @@
-# OpenTelemetry Example Application
+# Hybrid Agent Web Example Application
 
 This is an example app that uses the
-[New Relic agent](https://github.com/newrelic/node-newrelic) in the
-OpenTelemetry bridge mode with `knex`, `express`, and `fetch`.
+[New Relic agent](https://github.com/newrelic/node-newrelic) as a
+[Hybrid Agent](../README.md) with `knex`, `express`, and `fetch`.
 
 Included in this example is usage of the
 [OpenTelemetry metrics API](https://github.com/open-telemetry/opentelemetry-js/tree/main/packages/sdk-metrics).
@@ -12,7 +12,7 @@ information.
 ## Setup
 
 **Note**: This is used to demonstrate behavior of the New Relic Node.js
-agent with the OpenTelemetry bridge enabled.
+agent with the Hybrid Agent enabled.
 
 Requirements:
   + Node.js >= 20.6.0
