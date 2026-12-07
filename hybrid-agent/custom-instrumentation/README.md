@@ -8,13 +8,17 @@ We are planning to deprecate the `newrelic.instrument*` APIs in Node.js agent v1
 
 The Hybrid Agent decides what kind of New Relic telemetry to create from a span's kind and attributes. Use the [OpenTelemetry semantic conventions](https://opentelemetry.io/docs/specs/semconv/) for attribute names.
 
-| Replaces | Span kind | Required attributes | Becomes in New Relic |
-| --- | --- | --- | --- |
-| `newrelic.instrument` | `INTERNAL` | none | A generic segment in the active transaction |
-| `newrelic.instrumentDatastore` | `CLIENT` | `db.system.name` (or `db.system`), `server.address`, `server.port` | A datastore segment |
-| `newrelic.instrumentWebframework` | `SERVER` | `http.request.method` (or `http.method`) | A web transaction |
-| `newrelic.instrumentMessages` (produce) | `PRODUCER` | `messaging.system`, `messaging.operation`, `messaging.destination.name` | A message producer segment |
-| `newrelic.instrumentMessages` (consume) | `CONSUMER` | `messaging.system`, `messaging.operation`, `messaging.destination.name` | A message transaction |
+| Replaces                                           | Span kind        | Required attributes                                                           | Becomes in New Relic                        |
+| -------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------- | ------------------------------------------- |
+| `newrelic.instrument`                            | `INTERNAL`     | none                                                                          | A generic segment in the active transaction |
+| `newrelic.instrumentDatastore`                   | `CLIENT`       | `db.system.name` (or `db.system`), `server.address`, `server.port`    | A datastore segment                         |
+| `newrelic.instrumentWebframework`                | `SERVER`       | `http.request.method` (or `http.method`)                                  | A web transaction                           |
+| `newrelic.instrumentMessages` (produce)          | `PRODUCER`     | `messaging.system`, `messaging.operation`, `messaging.destination.name` | A message producer segment                  |
+| `newrelic.instrumentMessages` (consume)          | `CONSUMER`     | `messaging.system`, `messaging.operation`, `messaging.destination.name` | A message transaction                       |
+| `newrelic.instrumentConglomerate`[^conglomerate] | Any of the above | Depends on the span kind                                                      | Depends on the span kind                    |
+
+[^conglomerate]: `instrumentConglomerate` was for all-in-one modules that implement several kinds of service, such as a client for both a database and a message queue. OpenTelemetry doesn't need a separate pattern for this: give each operation the span kind and attributes that fit it, following the matching example below.
+    
 
 If a span is missing a required attribute, the agent falls back to a generic rule for that span kind. For example, a `CLIENT` span without the `db.*` and `server.*` attributes is recorded as an external call, not a datastore query. `INTERNAL`, `CLIENT`, and `PRODUCER` spans only create segments when a transaction is already active.
 
