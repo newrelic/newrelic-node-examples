@@ -1,5 +1,5 @@
 {
-  "name": "otel-example-test",
+  "name": "otel-web-app-example",
   "version": "0.0.1",
   "description": "An example OTel app with knex and express.",
   "main": "server/index.js",
@@ -14,7 +14,7 @@
   "author": "",
   "license": "MIT",
   "engines": {
-    "node": ">=21.0.0"
+    "node": ">=22.0.0"
   },
   "dependencies": {
     "@opentelemetry/api": "^1.9.0",
