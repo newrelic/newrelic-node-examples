@@ -2,7 +2,12 @@
 
 This folder contains example applications using the [Agent API](https://newrelic.github.io/node-newrelic/API.html) to do custom instrumentation.
 
-* Instrument library code
+> [!IMPORTANT]
+> We are planning to deprecate the `newrelic.instrument*` APIs (`instrument`, `instrumentDatastore`, `instrumentWebframework`, and `instrumentMessages`) in Node.js agent v15 or later. For new instrumentation of libraries the agent doesn't support, use the OpenTelemetry API with the [Hybrid Agent](../hybrid-agent) instead. See the [Hybrid Agent custom instrumentation examples](../hybrid-agent/custom-instrumentation) for a replacement for each of the examples below.
+>
+> The other agent APIs shown here, such as `startSegment`, `startBackgroundTransaction`, and `startWebTransaction`, aren't affected.
+
+* `instrument*` API library code (planned for deprecation; see the note above)
   * [instrument](./instrument) - example application that uses the [newrelic.instrument API](https://newrelic.github.io/node-newrelic/API.html#instrument) and associated [shim API](https://newrelic.github.io/node-newrelic/Shim.html) to instrument a simple library
   * [instrumentDatastore](./instrument-datastore) - example application that uses the [newrelic.instrumentDatastore API](https://newrelic.github.io/node-newrelic/API.html#instrumentDatastore) and [datastore shim API](https://newrelic.github.io/node-newrelic/DatastoreShim.html) to instrument a toy datastore called Simple Datastore
   * [instrumentWebframework](./instrument-webframework) - example application that uses the [newrelic.instrumentWebframework API](https://newrelic.github.io/node-newrelic/API.html#instrumentWebframework) and associated [WebFramework shim API](https://newrelic.github.io/node-newrelic/WebFrameworkShim.html) to instrument a hypothetical web framework
@@ -19,6 +24,9 @@ This folder contains example applications using the [Agent API](https://newrelic
 Instrumentation for Node.js holds two purposes. The first is to give users detailed information about what happens on their server. The more things instrumented, the more detailed your dashboard graphs will be. The second purpose is to maintain the transaction context; this is done by the context manager and is explained in more detailed in the [instrument example app](./instrument).
 
 ### Adding Custom Instrumentation to the New Relic Agent
+
+> [!NOTE]
+> The APIs described in this section are planned for deprecation in Node.js agent v15 or later. See the [Hybrid Agent custom instrumentation examples](../hybrid-agent/custom-instrumentation) for the recommended replacement.
 
 Calling `require('newrelic')` will return an API object, which contains the following methods for registering custom instrumentation:
 
