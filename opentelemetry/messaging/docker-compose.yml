@@ -4,3 +4,8 @@ services:
     image: rabbitmq:3
     ports:
       - "5673:5672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 2s
+      timeout: 10s
+      retries: 30

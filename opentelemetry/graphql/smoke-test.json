@@ -2,10 +2,11 @@
   "start": "npm run server:express",
   "port": 4000,
   "env_file": ".env-server",
+  "agent_logs": ["server.log"],
   "secrets": ["NEW_RELIC_LICENSE_KEY"],
   "routes": ["/graphql?query=%7Bbooks%7Bname%20authors%7Bname%7D%7D%7D"],
   "optional_routes": [],
   "services": [],
   "ci": "full",
-  "notes": "Uses the express-graphql server (npm run server:apollo is the alternative, also on port 4000); the route is a URL-encoded GET query for {books{name authors{name}}}. env-server.sample sets NEW_RELIC_LOG=server.log, so remove that line from .env-server locally or the agent log check won't find newrelic_agent.log."
+  "notes": "Uses the express-graphql server (npm run server:apollo is the alternative, also on port 4000); the route is a URL-encoded GET query for {books{name authors{name}}}. .env-server is created from env-server.sample if missing, which sets NEW_RELIC_LOG=server.log, so agent_logs points there."
 }

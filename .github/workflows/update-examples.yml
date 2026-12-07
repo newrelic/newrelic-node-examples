@@ -34,8 +34,12 @@ jobs:
             fi
             apps=$(jq -cn --arg app "$APP" '[$app]')
           else
-            apps=$(find . -name smoke-test.json -not -path '*/node_modules/*' -printf '%h\n' \
-              | sed 's|^\./||' | sort | jq -Rsc 'split("\n") | map(select(length > 0))')
+            # Apps whose recipe has ci=skip can't be tested, so they don't
+            # get a job.
+            apps=$(find . -name smoke-test.json -not -path '*/node_modules/*' | sort \
+              | while read -r f; do
+                  [ "$(jq -r .ci "$f")" = skip ] || dirname "${f#./}"
+                done | jq -Rsc 'split("\n") | map(select(length > 0))')
           fi
           echo "apps=$apps" >> "$GITHUB_OUTPUT"
 
@@ -72,8 +76,10 @@ jobs:
           NEW_RELIC_LICENSE_KEY: ${{ secrets.NEW_RELIC_LICENSE_KEY }}
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+        # Runs the skill by name, so it gets the skill's own allowed-tools
+        # (including docker compose for apps with services), the same as a
+        # local run with update-all.sh.
         run: |
-          claude -p "Follow the instructions in .claude/skills/update-example/SKILL.md for the example app \`$APP\`. Use \`$APP\` wherever the skill says \$ARGUMENTS. You're running unattended on a GitHub Actions runner, so don't wait for input." \
-            --allowedTools "Read,Grep,Glob,Write,Bash(npm:*),Bash(node:*),Bash(git:*),Bash(gh:*),Bash(cd:*),Bash(cat:*),Bash(ls:*),Bash(.claude/skills/update-example/smoke-test.sh:*)" \
+          claude -p "/update-example $APP" \
             --max-budget-usd 5 \
             --output-format text

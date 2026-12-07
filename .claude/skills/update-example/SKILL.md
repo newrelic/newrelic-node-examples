@@ -47,7 +47,7 @@ The skill runs without permission prompts, so the commands it uses are pre-appro
    If a package can't go to its latest version because of a peer dependency, hold it back at the newest version that fits and write down why (e.g. "graphql held at 16: @apollo/server 5 requires ^16").
 3. Work out the app's Node.js floor: the highest minimum Node version among `newrelic@<latest>` (`npm view newrelic@<latest> engines`) and the packages you're installing. Compare it with the app's `engines.node`, not with the current Node LTS. The app has to run on the Node version `newrelic` requires anyway, so a package that needs Node 22.15 when the agent already needs 22.16 is not a reason to hold that package back.
    - If the floor is higher than the app's `engines.node`, or the app has none, raise it with `npm pkg set --prefix $ARGUMENTS 'engines.node=>=<floor>'` and list the change in the PR.
-   - Only hold a package back for its engine range if it needs a newer Node than the current Node LTS, and say so.
+   - Each package's engine range must also include both the current Node LTS and the app's new `engines.node` floor. A range can rule out a newer Node too, e.g. `>=18 <24` when the LTS is 24. If a package's latest version doesn't fit, hold it back at the newest version that does and write down why (e.g. "foo held at 3: foo 4 requires Node >=26").
 4. Upgrade `newrelic` to the latest version and the other dependencies to the versions you chose, with `npm install <pkg>@^<version> ...`. Leave `devDependencies` that are only used for linting alone and note them instead.
 5. Note the new `npm audit` count.
 
@@ -126,7 +126,8 @@ Each app's recipe is written by hand and committed in the app's directory (the o
 
 - `start`: command that starts the app, run from the app directory.
 - `port`: port the app listens on.
-- `env_file`: env file the start command loads, if any, or a list of them (e.g. a consumer and a producer that each load their own). In CI, the smoke test writes the `secrets` into each one from the environment.
+- `env_file`: env file the start command loads, if any, or a list of them (e.g. a consumer and a producer that each load their own). If one is missing, as on a CI runner, the smoke test creates it from the app's sample (`env.sample` for `.env`, `env-c.sample` for `.env-c`, or the `.example` equivalent), then writes any missing `secrets` into it from the environment.
+- `agent_logs`: agent log files that must each show a collector connection. Defaults to `newrelic_agent.log`. Set it when the env sample moves the log, e.g. `NEW_RELIC_LOG=server.log`.
 - `secrets`: env vars the app needs to run.
 - `routes`: routes that must return 2xx.
 - `optional_routes`: routes that are requested but may fail (e.g. they need cloud credentials). They're reported but don't fail the test.
@@ -141,6 +142,8 @@ Apps with no HTTP server, such as a queue consumer or a script that runs and exi
 - `ready`: text in `start`'s output that means it's ready.
 - `run`: commands to run in order, each of which must exit 0, e.g. a producer.
 - `expect`: text `start`'s output must contain after `run` finishes, e.g. `Received`.
-- `agent_logs`: agent log files that must each show a collector connection. Defaults to `newrelic_agent.log`.
+- `agent_logs`: as above.
+
+Each `run` command must finish within `RUN_TIMEOUT` seconds (default 60), or it's stopped and fails. If there's no `start`, `expect` is checked in the `run` commands' output.
 
 See `opentelemetry/messaging/smoke-test.json` for an example.
