@@ -1,22 +1,12 @@
 # Hybrid Agent Web Example Application
 
-This is an example app that uses the
-[New Relic agent](https://github.com/newrelic/node-newrelic) as a
-[Hybrid Agent](../README.md) with `knex`, `express`, and `fetch`.
+This is an example app that uses the [New Relic agent](https://github.com/newrelic/node-newrelic) as a [Hybrid Agent](../README.md) with `knex`, `express`, and `fetch`.
 
-Included in this example is usage of the
-[OpenTelemetry metrics API](https://github.com/open-telemetry/opentelemetry-js/tree/main/packages/sdk-metrics).
-This will show how to record metrics and how to retrieve that recorded
-information.
+Included in this example is usage of the [OpenTelemetry metrics API](https://github.com/open-telemetry/opentelemetry-js/tree/main/packages/sdk-metrics). This will show how to record metrics and how to retrieve that recorded information.
 
 ## Setup
 
-**Note**: This is used to demonstrate behavior of the New Relic Node.js
-agent with the Hybrid Agent enabled.
-
-Requirements:
-  + Node.js >= 20.6.0
-
+**Note**: This is used to demonstrate behavior of the New Relic Node.js agent with the Hybrid Agent enabled.
 
 ```sh
 npm install
