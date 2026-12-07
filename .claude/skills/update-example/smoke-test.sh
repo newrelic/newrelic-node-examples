@@ -55,18 +55,28 @@ if [ "$CI_MODE" = "skip" ]; then
 fi
 
 # Every secret must be available, either in the env file or the environment.
-# In CI there is no env file, so write one from the environment.
+# In CI there is no env file, so write one from the environment. env_file can
+# be a list (e.g. a consumer and a producer that each load their own), and
+# each secret is checked and written per file.
 MISSING=0
 for s in $(recipe secrets); do
-  if [ -n "$ENV_FILE" ] && [ -f "$ENV_FILE" ] && grep -q "^$s=." "$ENV_FILE"; then
-    continue
-  fi
-  if [ -z "${!s:-}" ]; then
+  if [ -z "$ENV_FILE" ]; then
+    [ -n "${!s:-}" ] && continue
     echo "FAIL secret $s is not set"
     MISSING=1
-  elif [ -n "$ENV_FILE" ]; then
-    echo "$s=${!s}" >> "$ENV_FILE"
+    continue
   fi
+  for f in $ENV_FILE; do
+    if [ -f "$f" ] && grep -q "^$s=." "$f"; then
+      continue
+    fi
+    if [ -z "${!s:-}" ]; then
+      echo "FAIL secret $s is not set in $f or the environment"
+      MISSING=1
+    else
+      echo "$s=${!s}" >> "$f"
+    fi
+  done
 done
 [ "$MISSING" = 1 ] && { echo "RESULT: fail"; exit 1; }
 
@@ -83,6 +93,140 @@ if [ "$CI_MODE" = "install-only" ]; then
   exit 1
 fi
 
+# Stop a process and all its descendants. The start command (e.g. npm start)
+# runs node as a child, and killing only the parent would leave the app
+# running on the port.
+kill_tree() {
+  local pid=$1
+  for child in $(pgrep -P "$pid" 2>/dev/null); do
+    kill_tree "$child"
+  done
+  kill "$pid" 2>/dev/null
+}
+
+# Wait up to $2 seconds for file $1 to contain the text $3 after line $4.
+# Not grep -q: it exits on the first match, and with pipefail tail's SIGPIPE
+# would make the check fail on a large (e.g. trace-level) file.
+wait_for_text() {
+  local file=$1 timeout=$2 text=$3 from=${4:-0}
+  for _ in $(seq 1 "$timeout"); do
+    if [ -f "$file" ] && tail -n +"$((from + 1))" "$file" | grep -F -- "$text" > /dev/null; then
+      return 0
+    fi
+    sleep 1
+  done
+  return 1
+}
+
+# ci=worker: the app has no HTTP server, e.g. a queue consumer or a script
+# that runs and exits. The recipe uses these fields instead of port and
+# routes:
+#   start       long-running process, e.g. a consumer (optional)
+#   ready       text in start's output that means it's ready
+#   run         commands that must exit 0, run in order, e.g. a producer
+#   expect      text start's output must contain after run, e.g. "Received"
+#   agent_logs  agent log files that must show a collector connection
+#               (default newrelic_agent.log)
+if [ "$CI_MODE" = "worker" ]; then
+  APP_OUT=$(mktemp)
+  RUN_OUT=$(mktemp)
+  APP_PID=
+  cleanup() {
+    [ -n "$APP_PID" ] && { kill_tree "$APP_PID"; wait "$APP_PID" 2> /dev/null; }
+    rm -f "$APP_OUT" "$RUN_OUT"
+  }
+  trap cleanup EXIT
+  FAILED=0
+
+  # Only look at agent log lines written by this run. Kept in two parallel
+  # arrays, since macOS ships bash 3, which has no associative arrays.
+  LOGS=()
+  LOG_STARTS=()
+  for log in $(recipe agent_logs); do LOGS+=("$log"); done
+  [ ${#LOGS[@]} -eq 0 ] && LOGS=(newrelic_agent.log)
+  for log in "${LOGS[@]}"; do
+    LOG_STARTS+=("$( [ -f "$log" ] && wc -l < "$log" | tr -d ' ' || echo 0)")
+  done
+
+  # Start the long-running process, if there is one, and wait until it says
+  # it's ready.
+  if [ -n "$START" ]; then
+    bash -c "$START" > "$APP_OUT" 2>&1 &
+    APP_PID=$!
+    READY=$(recipe ready)
+    if [ -n "$READY" ] && ! wait_for_text "$APP_OUT" "$STARTUP_TIMEOUT" "$READY"; then
+      echo "FAIL start did not print \"$READY\" within ${STARTUP_TIMEOUT}s"
+      echo "--- app output"
+      tail -20 "$APP_OUT"
+      echo "RESULT: fail"
+      exit 1
+    fi
+    echo "PASS started: $START"
+  fi
+
+  # Run each command to completion. Read one per line, since commands
+  # contain spaces.
+  while IFS= read -r cmd; do
+    [ -z "$cmd" ] && continue
+    if bash -c "$cmd" > "$RUN_OUT" 2>&1; then
+      echo "PASS ran: $cmd"
+    else
+      echo "FAIL ran: $cmd (exit $?)"
+      echo "--- output"
+      tail -20 "$RUN_OUT"
+      FAILED=1
+    fi
+  done < <(recipe run)
+
+  # The long-running process must still be up, and must have handled what
+  # the commands sent it.
+  if [ -n "$APP_PID" ]; then
+    sleep 1
+    if ! kill -0 "$APP_PID" 2> /dev/null; then
+      echo "FAIL start exited early"
+      echo "--- app output"
+      tail -20 "$APP_OUT"
+      FAILED=1
+    fi
+    EXPECT=$(recipe expect)
+    if [ -n "$EXPECT" ]; then
+      if wait_for_text "$APP_OUT" 10 "$EXPECT"; then
+        echo "PASS output contains \"$EXPECT\""
+      else
+        echo "FAIL output does not contain \"$EXPECT\""
+        echo "--- app output"
+        tail -20 "$APP_OUT"
+        FAILED=1
+      fi
+    fi
+  fi
+
+  # Every agent log must show a collector connection. Agent errors are
+  # reported as warnings, the same way as in full mode below.
+  for i in "${!LOGS[@]}"; do
+    log=${LOGS[$i]}
+    from=${LOG_STARTS[$i]}
+    if wait_for_text "$log" "$CONNECT_TIMEOUT" 'Connected to' "$from"; then
+      echo "PASS agent connected to collector ($log)"
+    else
+      echo "FAIL agent did not connect within ${CONNECT_TIMEOUT}s ($log)"
+      FAILED=1
+    fi
+    [ -f "$log" ] && tail -n +"$((from + 1))" "$log" \
+      | grep -E '"level":(50|60)' \
+      | sed -E 's/.*"msg":"([^"]*)".*/\1/' \
+      | grep -v 'Failed to get information about vendor' \
+      | sort -u \
+      | head -10 \
+      | sed "s|^|WARN agent error ($log): |"
+  done
+
+  [ "$FAILED" = 0 ] && RESULT=pass || RESULT=fail
+  echo "RESULT: $RESULT"
+  [ "$RESULT" = pass ]
+  exit
+fi
+
 # If something else is on the port, the route checks would test that process
 # instead of this app, so fail before starting anything.
 if lsof -ti:"$PORT" > /dev/null 2>&1; then
@@ -97,17 +241,6 @@ LOG_START=$( [ -f "$AGENT_LOG" ] && wc -l < "$AGENT_LOG" | tr -d ' ' || echo 0)
 # The app's stdout and stderr go to a temp file, shown only when a check
 # fails, so they don't mix with the PASS/FAIL lines.
 APP_OUT=$(mktemp)
-
-# Stop a process and all its descendants. The start command (e.g. npm start)
-# runs node as a child, and killing only the parent would leave the app
-# running on the port.
-kill_tree() {
-  local pid=$1
-  for child in $(pgrep -P "$pid" 2>/dev/null); do
-    kill_tree "$child"
-  done
-  kill "$pid" 2>/dev/null
-}
 
 # Start the app in the background so the script can test it.
 bash -c "$START" > "$APP_OUT" 2>&1 &
@@ -195,7 +328,9 @@ ALIVE=$?
 CONNECTED=0
 if [ "$ALIVE" = 0 ]; then
   for _ in $(seq 1 "$CONNECT_TIMEOUT"); do
-    if [ -f "$AGENT_LOG" ] && tail -n +"$((LOG_START + 1))" "$AGENT_LOG" | grep -q 'Connected to'; then
+    # Not grep -q: it exits on the first match, and with pipefail tail's
+    # SIGPIPE would make the check fail on a large (e.g. trace-level) log.
+    if [ -f "$AGENT_LOG" ] && tail -n +"$((LOG_START + 1))" "$AGENT_LOG" | grep 'Connected to' > /dev/null; then
       CONNECTED=1
       break
     fi
