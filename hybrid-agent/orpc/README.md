@@ -1,13 +1,13 @@
-# OpenTelemetry Example Application
+# Hybrid Agent oRPC Example Application
 
 This is an example app that uses the
-[New Relic agent](https://github.com/newrelic/node-newrelic) in the
-OpenTelemetry bridge mode to utilize the `@orpc/otel` module.
+[New Relic agent](https://github.com/newrelic/node-newrelic) as a
+[Hybrid Agent](../README.md) to utilize the `@orpc/otel` module.
 
 ## Setup
 
 **Note**: This is used to demonstrate behavior of the New Relic Node.js
-agent with the OpenTelemetry bridge enabled.
+agent with the Hybrid Agent enabled.
 
 Requirements:
   + Node.js >= 22.14.0

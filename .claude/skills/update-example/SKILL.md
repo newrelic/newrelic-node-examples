@@ -146,4 +146,4 @@ Apps with no HTTP server, such as a queue consumer or a script that runs and exi
 
 Each `run` command must finish within `RUN_TIMEOUT` seconds (default 60), or it's stopped and fails. If there's no `start`, `expect` is checked in the `run` commands' output.
 
-See `opentelemetry/messaging/smoke-test.json` for an example.
+See `hybrid-agent/messaging/smoke-test.json` for an example.

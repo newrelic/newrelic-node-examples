@@ -22,14 +22,15 @@ This repository contains example applications and scripts that demonstrate funct
 * [Express](./simple-express-app) - example demonstrating express with the Node.js agent
 * [Source Maps](./source-maps) - typescript example using [--enable-source-maps](https://nodejs.org/dist/latest-v22.x/docs/api/cli.html#--enable-source-maps) to demonstrate proper stack traces the Node.js agent produces
 
-## OpenTelemetry Bridge Examples
+## Hybrid Agent Examples
 
-When the Node.js agent is configured for OpenTelemetry bridge mode, it can instrument all libraries OTel instruments.
+With the Hybrid Agent enabled, the Node.js agent reports telemetry produced through the OpenTelemetry traces, metrics, and logs APIs, so it can capture anything an OpenTelemetry instrumentation covers. See the [Hybrid Agent README](./hybrid-agent) for an overview and setup.
 
-* [GCP Pub/Sub](./gcp-pubsub) - example demonstrating [Google Cloud Pub/Sub](https://cloud.google.com/pubsub) with the Node.js agent in OTel bridge mode
-* [GraphQL](./opentelemetry/graphql) - example demonstrating `apollo`, `express`, and namely `graphql` with the agent in OTel bridge mode
-* [Messaging](./opentelemetry/messaging) - consumer/producer example demonstrating `amqplib` with the agent in OTel bridge mode
-* [Web Example](./opentelemetry/webapp) - example demonstrating `knex`, `express`, and `fetch` in a simple web app with the agent in OTel bridge mode
+* [GCP Pub/Sub](./hybrid-agent/gcp-pubsub) - example demonstrating [Google Cloud Pub/Sub](https://cloud.google.com/pubsub) with the Hybrid Agent
+* [GraphQL](./hybrid-agent/graphql) - example demonstrating `apollo`, `express`, and namely `graphql` with the Hybrid Agent
+* [Messaging](./hybrid-agent/messaging) - consumer/producer example demonstrating `amqplib` with the Hybrid Agent
+* [oRPC](./hybrid-agent/orpc) - example demonstrating `@orpc/server` and its built-in `@orpc/otel` instrumentation with the Hybrid Agent
+* [Web Example](./hybrid-agent/webapp) - example demonstrating `knex`, `express`, and `fetch` in a simple web app, plus the OpenTelemetry metrics API, with the Hybrid Agent
 
 ## Contribute
 
