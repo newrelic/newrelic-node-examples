@@ -17,7 +17,7 @@
     "newrelic"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=22.16.0"
   },
   "dependencies": {
     "@opentelemetry/instrumentation": "^0.223.2",
