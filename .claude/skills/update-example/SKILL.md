@@ -2,7 +2,7 @@
 name: update-example
 description: Update one example app in this repo to the latest New Relic Node.js agent and dependencies, smoke-test it, and open a PR with the upgrade or an issue if the upgrade breaks it. Use when asked to update, upgrade, or review an example app.
 argument-hint: <app-dir>
-allowed-tools: Read, Grep, Glob, Bash(npm install:*), Bash(npm audit:*), Bash(npm outdated:*), Bash(npm view:*), Bash(npm run:*), Bash(docker compose:*), Bash(git fetch:*), Bash(git switch:*), Bash(git status:*), Bash(git diff:*), Bash(git restore:*), Bash(git commit:*), Bash(git push:*), Bash(gh pr list:*), Bash(gh pr create:*), Bash(gh pr edit:*), Bash(gh issue list:*), Bash(gh issue create:*), Bash(gh issue comment:*), Bash(.claude/skills/update-example/smoke-test.sh:*)
+allowed-tools: Read, Grep, Glob, Bash(npm install:*), Bash(npm audit:*), Bash(npm outdated:*), Bash(npm view:*), Bash(npm pkg set:*), Bash(npm run:*), Bash(docker compose:*), Bash(git fetch:*), Bash(git switch:*), Bash(git status:*), Bash(git diff:*), Bash(git restore:*), Bash(git commit:*), Bash(git push:*), Bash(gh pr list:*), Bash(gh pr create:*), Bash(gh pr edit:*), Bash(gh issue list:*), Bash(gh issue create:*), Bash(gh issue comment:*), Bash(.claude/skills/update-example/smoke-test.sh:*)
 ---
 
 # Update an example app
@@ -42,13 +42,14 @@ The skill runs without permission prompts, so the commands it uses are pre-appro
 ## 3. Upgrade
 
 1. Run `npm outdated` and list every outdated package with its current and latest version.
-2. For each package you plan to move up a major version, run `npm view <pkg>@<latest> peerDependencies engines`. Check that:
-   - each package's peer dependencies will be satisfied by the versions you're installing, and
-   - the Node engine range includes the current Node LTS.
+2. For each package you plan to move up a major version, run `npm view <pkg>@<latest> peerDependencies engines`. For `0.x` packages, a minor bump (e.g. 0.208 to 0.302) counts as a major version. Check that each package's peer dependencies will be satisfied by the versions you're installing.
 
    If a package can't go to its latest version because of a peer dependency, hold it back at the newest version that fits and write down why (e.g. "graphql held at 16: @apollo/server 5 requires ^16").
-3. Upgrade `newrelic` to the latest version and the other dependencies to the versions you chose, with `npm install <pkg>@^<version> ...`. Leave `devDependencies` that are only used for linting alone and note them instead.
-4. Note the new `npm audit` count.
+3. Work out the app's Node.js floor: the highest minimum Node version among `newrelic@<latest>` (`npm view newrelic@<latest> engines`) and the packages you're installing. Compare it with the app's `engines.node`, not with the current Node LTS. The app has to run on the Node version `newrelic` requires anyway, so a package that needs Node 22.15 when the agent already needs 22.16 is not a reason to hold that package back.
+   - If the floor is higher than the app's `engines.node`, or the app has none, raise it with `npm pkg set --prefix $ARGUMENTS 'engines.node=>=<floor>'` and list the change in the PR.
+   - Only hold a package back for its engine range if it needs a newer Node than the current Node LTS, and say so.
+4. Upgrade `newrelic` to the latest version and the other dependencies to the versions you chose, with `npm install <pkg>@^<version> ...`. Leave `devDependencies` that are only used for linting alone and note them instead.
+5. Note the new `npm audit` count.
 
 ## 4. Test the upgrade
 
