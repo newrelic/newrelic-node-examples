@@ -17,17 +17,17 @@
     "node": ">=21.0.0"
   },
   "dependencies": {
-    "@opentelemetry/api": "^1.9.0",
-    "@opentelemetry/instrumentation": "^0.222.0",
-    "@opentelemetry/instrumentation-express": "^0.70.0",
-    "@opentelemetry/instrumentation-http": "^0.222.0",
-    "@opentelemetry/instrumentation-knex": "^0.66.0",
-    "@opentelemetry/instrumentation-undici": "^0.32.0",
-    "bcrypt": "^5.1.1",
-    "body-parser": "^1.20.3",
-    "express": "^4.21.0",
-    "knex": "^3.1.0",
-    "newrelic": "^14.5.1",
-    "pg": "^8.12.0"
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/instrumentation": "^0.302.0",
+    "@opentelemetry/instrumentation-express": "^0.74.1",
+    "@opentelemetry/instrumentation-http": "^0.302.0",
+    "@opentelemetry/instrumentation-knex": "^0.70.1",
+    "@opentelemetry/instrumentation-undici": "^0.36.1",
+    "bcrypt": "^6.0.0",
+    "body-parser": "^2.4.0",
+    "express": "^5.3.0",
+    "knex": "^3.3.0",
+    "newrelic": "^14.14.0",
+    "pg": "^8.23.1"
   }
 }
