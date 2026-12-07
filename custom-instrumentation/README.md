@@ -3,7 +3,7 @@
 This folder contains example applications using the [Agent API](https://newrelic.github.io/node-newrelic/API.html) to do custom instrumentation.
 
 > [!IMPORTANT]
-> We are planning to deprecate the `newrelic.instrument*` APIs (`instrument`, `instrumentDatastore`, `instrumentWebframework`, and `instrumentMessages`) in Node.js agent v15 or later. For new instrumentation of libraries the agent doesn't support, use the OpenTelemetry API with the [Hybrid Agent](../hybrid-agent) instead. See the [Hybrid Agent custom instrumentation examples](../hybrid-agent/custom-instrumentation) for a replacement for each of the examples below.
+> We are planning to deprecate the `newrelic.instrument*` APIs (`instrument`, `instrumentDatastore`, `instrumentWebframework`, `instrumentMessages`, and `instrumentConglomerate`) in Node.js agent v15 or later. For new instrumentation of libraries the agent doesn't support, use the OpenTelemetry API with the [Hybrid Agent](../hybrid-agent) instead. See the [Hybrid Agent custom instrumentation examples](../hybrid-agent/custom-instrumentation) for a replacement for each of the examples below.
 >
 > The other agent APIs shown here, such as `startSegment`, `startBackgroundTransaction`, and `startWebTransaction`, aren't affected.
 

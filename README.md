@@ -24,14 +24,9 @@ This repository contains example applications and scripts that demonstrate funct
 
 ## Hybrid Agent Examples
 
-With the Hybrid Agent enabled, the Node.js agent reports telemetry produced through the OpenTelemetry traces, metrics, and logs APIs, so it can capture anything an OpenTelemetry instrumentation covers. See the [Hybrid Agent README](./hybrid-agent) for an overview and setup.
+With the Hybrid Agent enabled, the Node.js agent reports telemetry produced through the OpenTelemetry traces, metrics, and logs APIs, so it can capture anything an OpenTelemetry instrumentation covers.
 
-* [Custom Instrumentation](./hybrid-agent/custom-instrumentation) - examples instrumenting libraries that neither the agent nor OpenTelemetry supports, using the OpenTelemetry API. These replace the `newrelic.instrument*` API examples, which are planned for deprecation in Node.js agent v15 or later.
-* [GCP Pub/Sub](./hybrid-agent/gcp-pubsub) - example demonstrating [Google Cloud Pub/Sub](https://cloud.google.com/pubsub) with the Hybrid Agent
-* [GraphQL](./hybrid-agent/graphql) - example demonstrating `apollo`, `express`, and namely `graphql` with the Hybrid Agent
-* [Messaging](./hybrid-agent/messaging) - consumer/producer example demonstrating `amqplib` with the Hybrid Agent
-* [oRPC](./hybrid-agent/orpc) - example demonstrating `@orpc/server` and its built-in `@orpc/otel` instrumentation with the Hybrid Agent
-* [Web Example](./hybrid-agent/webapp) - example demonstrating `knex`, `express`, and `fetch` in a simple web app, plus the OpenTelemetry metrics API, with the Hybrid Agent
+The [Hybrid Agent examples](./hybrid-agent) include web apps, GraphQL, messaging, and libraries that ship their own OpenTelemetry instrumentation. They also include [custom instrumentation](./hybrid-agent/custom-instrumentation) examples that use the OpenTelemetry API to replace the `newrelic.instrument*` APIs, which are planned for deprecation in Node.js agent v15 or later.
 
 ## Contribute
 

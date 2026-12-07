@@ -51,7 +51,7 @@ node -r newrelic -r ./otel-instrumentation.js index.js
 
 Some tips:
 
-* If you register an OpenTelemetry instrumentation for a library the agent already instruments, such as `express` or `http`, disable the agent's instrumentation for that library so it isn't recorded twice. See [webapp/newrelic.js](./webapp/newrelic.js) for an example.
+* If you register an OpenTelemetry instrumentation for a library the agent already instruments, such as `express` or `http`, disable the agent's instrumentation for that library so it isn't recorded twice. See [web-app/newrelic.js](./web-app/newrelic.js) for an example.
 * The agent needs its `@opentelemetry/*` dependencies at runtime. If they are stripped from your install (for example, in a slimmed-down bundle), the agent won't start while `opentelemetry.enabled` is `true`.
 
 ## Examples
