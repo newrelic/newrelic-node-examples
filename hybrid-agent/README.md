@@ -56,6 +56,7 @@ Some tips:
 
 ## Examples
 
+* [Custom Instrumentation](./custom-instrumentation): Patches libraries that neither the agent nor OpenTelemetry instruments, and records them with the OpenTelemetry tracing API. These are the replacements for the `newrelic.instrument*` API examples in [../custom-instrumentation](../custom-instrumentation), which are planned for deprecation in Node.js agent v15 or later.
 * [GCP Pub/Sub](./gcp-pubsub): A Google Cloud Pub/Sub publisher and subscriber using the client library's built-in OpenTelemetry tracing (`enableOpenTelemetryTracing: true`). Shows the library's publish spans recorded inside an agent background transaction, and the subscriber receiving those messages.
 * [GraphQL](./graphql): An Apollo Server and an Express GraphQL server instrumented with `@opentelemetry/instrumentation-graphql`. Shows OpenTelemetry GraphQL spans nested inside agent-created web transactions.
 * [Messaging](./messaging): A RabbitMQ producer and consumer instrumented with `@opentelemetry/instrumentation-amqplib`. Shows OpenTelemetry producer and consumer spans turned into New Relic message transactions and segments.

@@ -8,7 +8,7 @@ This repository contains example applications and scripts that demonstrate funct
 * [AWS Lambda](./aws-lambda) - examples deploying a Node.js function to AWS Lambda with the New Relic Lambda layer, and running Lambda handlers in a local container
 * [Logs in Context](./application-logging) - examples using logging libraries to demonstrate agent log decoration and forwarding of logs to New Relic
 * [Code Level Metrics](./code-level-metrics) - example demonstrating span attributes that help drive the [CodeStream](https://newrelic.com/codestream) integration
-* [Custom Instrumentation](./custom-instrumentation) - examples demonstrating the use of the [Node.js agent API](https://newrelic.github.io/node-newrelic/API.html)
+* [Custom Instrumentation](./custom-instrumentation) - examples demonstrating the use of the [Node.js agent API](https://newrelic.github.io/node-newrelic/API.html). The `newrelic.instrument*` APIs are planned for deprecation in Node.js agent v15 or later; see the [Hybrid Agent custom instrumentation examples](./hybrid-agent/custom-instrumentation) for their replacement.
 * [Elasticsearch](./elasticsearch) - example demonstrating elasticsearch with Node.js agent
 * [Error Fingerprinting](./error-fingerprinting) - example using [setErrorCallback](https://newrelic.github.io/node-newrelic/API.html#setErrorGroupCallback) and [noticeError](https://newrelic.github.io/node-newrelic/API.html#noticeError) to [group errors](https://docs.newrelic.com/docs/errors-inbox/errors-inbox/#error-groups) produced in Node.js applications
 * [ESM](./esm-app) - example demonstrating how to load the agent in an [ESM](https://nodejs.org/api/esm.html) application. It also demonstrates how to register custom instrumentation for an ESM package.
@@ -26,6 +26,7 @@ This repository contains example applications and scripts that demonstrate funct
 
 With the Hybrid Agent enabled, the Node.js agent reports telemetry produced through the OpenTelemetry traces, metrics, and logs APIs, so it can capture anything an OpenTelemetry instrumentation covers. See the [Hybrid Agent README](./hybrid-agent) for an overview and setup.
 
+* [Custom Instrumentation](./hybrid-agent/custom-instrumentation) - examples instrumenting libraries that neither the agent nor OpenTelemetry supports, using the OpenTelemetry API. These replace the `newrelic.instrument*` API examples, which are planned for deprecation in Node.js agent v15 or later.
 * [GCP Pub/Sub](./hybrid-agent/gcp-pubsub) - example demonstrating [Google Cloud Pub/Sub](https://cloud.google.com/pubsub) with the Hybrid Agent
 * [GraphQL](./hybrid-agent/graphql) - example demonstrating `apollo`, `express`, and namely `graphql` with the Hybrid Agent
 * [Messaging](./hybrid-agent/messaging) - consumer/producer example demonstrating `amqplib` with the Hybrid Agent
