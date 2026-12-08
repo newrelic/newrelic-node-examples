@@ -72,7 +72,7 @@ Now that we have established what to instrument, headover to `instrumentation.js
 2. Go into this subdirectory,
 
 ```sh
-cd newrelic-node-examples/messaging-app
+cd newrelic-node-examples/custom-instrumentation/instrument-api/instrument-messages
 ```
 
 3. Install dependencies and run application

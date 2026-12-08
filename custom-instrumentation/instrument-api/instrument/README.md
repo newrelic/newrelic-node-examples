@@ -7,7 +7,7 @@ This example application shows you how to use the [newrelic.instrument](https://
 1. Clone or fork this repository.
 2. Navigate to this example's sub directory
    ```
-   cd newrelic-node-examples/custom-instrumentation/instrument
+   cd newrelic-node-examples/custom-instrumentation/instrument-api/instrument
    ```
 3. Install dependencies and run application.
    ```

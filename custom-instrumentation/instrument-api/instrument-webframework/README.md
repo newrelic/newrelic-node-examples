@@ -67,7 +67,7 @@ shim.errorHandled(req, error)
 2. Navigate to the example's subdirectory:
 
 ```sh
-cd newrelic-node-examples/custom-instrumentation/instrument-webframework
+cd newrelic-node-examples/custom-instrumentation/instrument-api/instrument-webframework
 ```
 
 3. Update the `license_key` in the `newrelic.js` config file with your license key.
