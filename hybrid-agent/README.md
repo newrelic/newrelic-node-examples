@@ -51,7 +51,7 @@ node -r newrelic -r ./otel-instrumentation.js index.js
 
 Some tips:
 
-* If you register an OpenTelemetry instrumentation for a library the agent already instruments, such as `express` or `http`, disable the agent's instrumentation for that library so it isn't recorded twice. See [web-app/newrelic.js](./web-app/newrelic.js) for an example.
+* If you register an OpenTelemetry instrumentation for a library the agent already instruments, such as `express` or `http`, disable the agent's instrumentation for that library so it isn't recorded twice. See [webapp/newrelic.js](./webapp/newrelic.js) for an example.
 * The agent needs its `@opentelemetry/*` dependencies at runtime. If they are stripped from your install (for example, in a slimmed-down bundle), the agent won't start while `opentelemetry.enabled` is `true`.
 
 ## Examples
@@ -61,4 +61,4 @@ Some tips:
 * [GraphQL](./graphql): An Apollo Server and an Express GraphQL server instrumented with `@opentelemetry/instrumentation-graphql`. Shows OpenTelemetry GraphQL spans nested inside agent-created web transactions.
 * [Messaging](./messaging): A RabbitMQ producer and consumer instrumented with `@opentelemetry/instrumentation-amqplib`. Shows OpenTelemetry producer and consumer spans turned into New Relic message transactions and segments.
 * [oRPC](./orpc): A Fastify server using [oRPC](https://www.npmjs.com/package/@orpc/server) with its built-in `@orpc/otel` instrumentation. Shows how a library that ships its own OpenTelemetry instrumentation reports to New Relic.
-* [Web App](./web-app): An Express and Knex (Postgres) web app instrumented entirely with OpenTelemetry instrumentations (`http`, `express`, `knex`, `undici`), with the matching agent instrumentation disabled. Also records custom counters with the OpenTelemetry metrics API and shows distributed tracing between two services.
+* [Web App](./webapp): An Express and Knex (Postgres) web app instrumented entirely with OpenTelemetry instrumentations (`http`, `express`, `knex`, `undici`), with the matching agent instrumentation disabled. Also records custom counters with the OpenTelemetry metrics API and shows distributed tracing between two services.

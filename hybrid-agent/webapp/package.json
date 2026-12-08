@@ -1,5 +1,5 @@
 {
-  "name": "otel-web-app-example",
+  "name": "otel-example-test",
   "version": "0.0.1",
   "description": "An example OTel app with knex and express.",
   "main": "server/index.js",
