@@ -8,7 +8,7 @@ This repository contains example applications and scripts that demonstrate funct
 * [AWS Lambda](./aws-lambda) - examples deploying a Node.js function to AWS Lambda with the New Relic Lambda layer, and running Lambda handlers in a local container
 * [Logs in Context](./application-logging) - examples using logging libraries to demonstrate agent log decoration and forwarding of logs to New Relic
 * [Code Level Metrics](./code-level-metrics) - example demonstrating span attributes that help drive the [CodeStream](https://newrelic.com/codestream) integration
-* [Custom Instrumentation](./custom-instrumentation) - examples demonstrating the use of the [Node.js agent API](https://newrelic.github.io/node-newrelic/API.html). The `newrelic.instrument*` APIs are planned for deprecation in Node.js agent v15 or later; see the [Hybrid Agent custom instrumentation examples](./hybrid-agent/custom-instrumentation) for their replacement.
+* [Custom Instrumentation](./custom-instrumentation) - examples demonstrating custom instrumentation with the OpenTelemetry API and the [Node.js agent API](https://newrelic.github.io/node-newrelic/API.html). The `newrelic.instrument*` APIs are planned for deprecation in Node.js agent v15 or later; these examples include an OpenTelemetry replacement for each.
 * [Elasticsearch](./elasticsearch) - example demonstrating elasticsearch with Node.js agent
 * [Error Fingerprinting](./error-fingerprinting) - example using [setErrorCallback](https://newrelic.github.io/node-newrelic/API.html#setErrorGroupCallback) and [noticeError](https://newrelic.github.io/node-newrelic/API.html#noticeError) to [group errors](https://docs.newrelic.com/docs/errors-inbox/errors-inbox/#error-groups) produced in Node.js applications
 * [ESM](./esm-app) - example demonstrating how to load the agent in an [ESM](https://nodejs.org/api/esm.html) application. It also demonstrates how to register custom instrumentation for an ESM package.
@@ -26,7 +26,7 @@ This repository contains example applications and scripts that demonstrate funct
 
 With the Hybrid Agent enabled, the Node.js agent reports telemetry produced through the OpenTelemetry traces, metrics, and logs APIs, so it can capture anything an OpenTelemetry instrumentation covers.
 
-The [Hybrid Agent examples](./hybrid-agent) include web apps, GraphQL, messaging, and libraries that ship their own OpenTelemetry instrumentation. They also include [custom instrumentation](./hybrid-agent/custom-instrumentation) examples that use the OpenTelemetry API to replace the `newrelic.instrument*` APIs, which are planned for deprecation in Node.js agent v15 or later.
+The [Hybrid Agent examples](./hybrid-agent) include web apps, GraphQL, messaging, and libraries that ship their own OpenTelemetry instrumentation. To instrument a library that has no OpenTelemetry instrumentation yourself, see the [Custom Instrumentation](./custom-instrumentation) examples.
 
 ## Contribute
 
