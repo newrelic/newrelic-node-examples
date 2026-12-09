@@ -17,3 +17,22 @@ npm start
 The chat session will be started by the 'Basic test agent'. To trigger the handoff to the 'Weather Agent', ask 'What is the weather in Tokyo?'.
 
 ## Instrumentation
+
+New Relic does not instrument `@openai/agents`, so this app uses the OpenTelemetry community package [`@opentelemetry/instrumentation-openai-agents`](https://www.npmjs.com/package/@opentelemetry/instrumentation-openai-agents). With `NEW_RELIC_OPENTELEMETRY_ENABLED=true`, the New Relic agent registers itself as the global OpenTelemetry tracer provider, so the Hybrid Agent picks up every span that instrumentation emits.
+
+- [otel-instrumentation.js](./otel-instrumentation.js) registers the instrumentation. It is preloaded after the agent: `node -r newrelic -r ./otel-instrumentation.js chat.js`.
+- `disableOpenAITraceExport: true` replaces the Agents SDK's built-in exporter, so its traces go to New Relic instead of OpenAI's Traces dashboard.
+- The OpenTelemetry instrumentation emits `INTERNAL` spans only, which do not start a transaction. [chat.js](./chat.js) wraps each chat turn in `newrelic.startBackgroundTransaction`, so each turn is recorded as an `OtherTransaction/OpenAIAgents/chat-turn` transaction.
+- The model calls (`openai` `responses.create`) are still instrumented by New Relic's AI Monitoring, which records `LlmChatCompletionSummary` and `LlmChatCompletionMessage` events.
+
+Each chat turn contains:
+
+| Source | Span / segment |
+| --- | --- |
+| New Relic API | `OtherTransaction/OpenAIAgents/chat-turn` |
+| OpenTelemetry (`@opentelemetry/instrumentation-openai-agents`) | `openai.agents.run`, `invoke_agent <agent name>`, `execute_tool <tool name>` |
+| New Relic AI Monitoring (`openai`) | `Llm/completion/OpenAI/create` |
+
+Set `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=true` to capture tool call arguments and results (`gen_ai.tool.call.arguments`, `gen_ai.tool.call.result`) on the `execute_tool` spans.
+
+This app is CommonJS on purpose. In ESM, the New Relic ESM loader and the OpenTelemetry import hook share one `import-in-the-middle` instance, and the New Relic loader excludes `@openai/agents`, so the OpenTelemetry instrumentation never runs.

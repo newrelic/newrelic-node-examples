@@ -3,12 +3,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+'use strict'
+
 // Adapted for JS from: https://github.com/openai/openai-agents-js/blob/main/examples/basic/chat.ts
 
-import { Agent, run, tool, user, withTrace } from '@openai/agents'
+const { Agent, run, tool, user } = require('@openai/agents')
 // eslint-disable-next-line n/no-unsupported-features/node-builtins
-import { createInterface } from 'node:readline/promises'
-import { z } from 'zod'
+const { createInterface } = require('node:readline/promises')
+const newrelic = require('newrelic')
+const { z } = require('zod')
 
 const autoMode = process.env.EXAMPLES_INTERACTIVE_MODE === 'auto'
 
@@ -61,7 +64,13 @@ async function main() {
       return
     }
     history.push(user(message))
-    const result = await run(latestAgent, history)
+    // The OTel spans from @openai/agents are all INTERNAL, so they need an
+    // active transaction to attach to. Record each chat turn as one.
+    const result = await newrelic.startBackgroundTransaction(
+      'chat-turn',
+      'OpenAIAgents',
+      () => run(latestAgent, history)
+    )
     const outputAgent = result.lastAgent ?? latestAgent
 
     console.log(`[${outputAgent.name}] ${result.finalOutput}`)
@@ -74,7 +83,10 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(error)
-  process.exit(1)
-})
+main()
+  .catch((error) => {
+    console.error(error)
+    process.exitCode = 1
+  })
+  // Short-lived CLI: flush pending telemetry to New Relic before exiting.
+  .finally(() => newrelic.shutdown({ collectPendingData: true }))
