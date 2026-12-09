@@ -55,25 +55,23 @@ let latestAgent = agent
 
 async function main() {
   console.log('Type exit() to leave')
-  await withTrace('Chat Session', async () => {
-    while (true) {
-      const message = await ask('> ', 'What is the weather in Tokyo?')
-      if (message === 'exit()') {
-        return
-      }
-      history.push(user(message))
-      const result = await run(latestAgent, history)
-      const outputAgent = result.lastAgent ?? latestAgent
-
-      console.log(`[${outputAgent.name}] ${result.finalOutput}`)
-
-      if (result.lastAgent) {
-        latestAgent = result.lastAgent
-      }
-      history = result.history
-      if (autoMode) return // single turn in auto mode
+  while (true) {
+    const message = await ask('> ', 'What is the weather in Tokyo?')
+    if (message === 'exit()') {
+      return
     }
-  })
+    history.push(user(message))
+    const result = await run(latestAgent, history)
+    const outputAgent = result.lastAgent ?? latestAgent
+
+    console.log(`[${outputAgent.name}] ${result.finalOutput}`)
+
+    if (result.lastAgent) {
+      latestAgent = result.lastAgent
+    }
+    history = result.history
+    if (autoMode) return // single turn in auto mode
+  }
 }
 
 main().catch((error) => {
