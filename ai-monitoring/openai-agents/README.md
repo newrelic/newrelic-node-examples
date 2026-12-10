@@ -1,6 +1,6 @@
 # OpenAI Example App with the Hybrid Agent
 
-This example app showcases a simple OpenAI chatbot that can handoff weather queries to a weather agent with weather tools. It is instrumented by New Relic's Node.js agent's Hybrid Agent feature, which utilizes OpenTelemetry APIs to create telemetry data.
+This example app showcases a simple OpenAI chatbot that can handoff weather queries to a weather agent with a single weather tool. It is instrumented by New Relic's Node.js agent's Hybrid Agent feature, which utilizes OpenTelemetry APIs to create telemetry data.
 
 ## How to Run
 
@@ -34,3 +34,9 @@ Each chat turn contains:
 | New Relic AI Monitoring (`openai`)                             | `Llm/completion/OpenAI/create`                                                   |
 
 Set `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=true` to capture tool call arguments and results (`gen_ai.tool.call.arguments`, `gen_ai.tool.call.result`) on the `execute_tool` spans.
+
+### AI Traces in the New Relic UI
+
+1. Go to your entity in the 'APM & Services' view on New Relic. This example app defaults to the name `openai-agents-example`.
+2. Click on AI Monitoring > AI Traces and select a trace.
+3. You will be able to see details about that particular AI trace, with OpenTelemetry spans (synthesized by our Hybrid Agent functionality) and the Node agent's NR-specific AI spans (prefixed with `Llm`): ![example-ai-trace](image/README/example-ai-trace.png)
