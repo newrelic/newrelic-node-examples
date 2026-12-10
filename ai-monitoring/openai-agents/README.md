@@ -14,7 +14,7 @@ npm start
 
 ### Prompting
 
-The chat session will be started by the 'Basic test agent'. To trigger the handoff to the 'Weather Agent', ask 'What is the weather in Tokyo?'.
+The chat session will be started by the 'Basic test agent'. To trigger the handoff to the 'Weather Agent', ask 'What is the weather in Tokyo?'. The 'Weather Agent' will always say that the weather is any city is sunny.
 
 ## Instrumentation
 
@@ -27,12 +27,10 @@ New Relic does not instrument `@openai/agents`, so this app uses the OpenTelemet
 
 Each chat turn contains:
 
-| Source | Span / segment |
-| --- | --- |
-| New Relic API | `OtherTransaction/OpenAIAgents/chat-turn` |
+| Source                                                           | Span / segment                                                                     |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| New Relic API                                                    | `OtherTransaction/OpenAIAgents/chat-turn`                                        |
 | OpenTelemetry (`@opentelemetry/instrumentation-openai-agents`) | `openai.agents.run`, `invoke_agent <agent name>`, `execute_tool <tool name>` |
-| New Relic AI Monitoring (`openai`) | `Llm/completion/OpenAI/create` |
+| New Relic AI Monitoring (`openai`)                             | `Llm/completion/OpenAI/create`                                                   |
 
 Set `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=true` to capture tool call arguments and results (`gen_ai.tool.call.arguments`, `gen_ai.tool.call.result`) on the `execute_tool` spans.
-
-This app is CommonJS on purpose. In ESM, the New Relic ESM loader and the OpenTelemetry import hook share one `import-in-the-middle` instance, and the New Relic loader excludes `@openai/agents`, so the OpenTelemetry instrumentation never runs.
