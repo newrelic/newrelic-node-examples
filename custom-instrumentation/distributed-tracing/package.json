@@ -12,11 +12,14 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "bullmq": "^5.10.1",
-    "ioredis": "^5.4.1",
-    "newrelic": "^11.19.0"
+    "bullmq": "^6.7.13",
+    "ioredis": "^6.1.1",
+    "newrelic": "^14.14.0"
   },
   "devDependencies": {
     "@newrelic/eslint-config": "^0.4.0"
+  },
+  "engines": {
+    "node": ">=22.16.0"
   }
 }
