@@ -1,0 +1,14 @@
+{
+  "start": "npm start",
+  "ready": "listening on 3000",
+  "run": ["npm run client"],
+  "expect": ["got add message data", "got update data"],
+  "port": null,
+  "env_file": ".env",
+  "secrets": ["NEW_RELIC_LICENSE_KEY"],
+  "routes": [],
+  "optional_routes": [],
+  "services": [],
+  "ci": "worker",
+  "notes": "Follows the README: npm start runs a socket.io server on port 3000 and npm run client sends it a ping, 20 updates and 20 new messages. The client exits 0 only after it has received all 41 responses, and the server's output must show it handled both the new-message and update events. Port 3000 must be free."
+}

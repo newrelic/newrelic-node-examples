@@ -1,0 +1,15 @@
+{
+  "start": "npm run start:consumer",
+  "ready": "Worker started",
+  "run": ["npm run start:producer"],
+  "expect": "traceparent",
+  "agent_logs": ["consumer_agent.log", "newrelic_agent.log"],
+  "port": null,
+  "env_file": ".env",
+  "secrets": ["NEW_RELIC_LICENSE_KEY"],
+  "routes": [],
+  "optional_routes": [],
+  "services": ["redis"],
+  "ci": "worker",
+  "notes": "Follows the README: npm run start:consumer is a long-running BullMQ worker, and npm run start:producer adds jobs for 10 seconds, shuts down its agent and exits 0. The producer inserts distributed trace headers into each job, and the consumer prints them, so the expected text 'traceparent' in the consumer's output shows the headers reached it. The consumer logs the agent to consumer_agent.log and the producer to newrelic_agent.log. Both are checked for a collector connection. Start Redis first with docker compose up -d redis."
+}

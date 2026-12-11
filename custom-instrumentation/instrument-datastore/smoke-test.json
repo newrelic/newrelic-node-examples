@@ -1,0 +1,14 @@
+{
+  "start": "npm start",
+  "port": 3000,
+  "env_file": ".env",
+  "secrets": ["NEW_RELIC_LICENSE_KEY"],
+  "routes": [
+    "POST /query",
+    "POST /batch"
+  ],
+  "optional_routes": [],
+  "services": [],
+  "ci": "full",
+  "notes": "The datastore is simulated in memory, so no service is needed. Both routes are POSTs, matching the README, and neither needs a request body."
+}
