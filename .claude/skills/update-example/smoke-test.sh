@@ -303,19 +303,20 @@ if [ "$CI_MODE" = "worker" ]; then
 
   # The expected text shows the work was done, e.g. a consumer handled what
   # a producer sent.
-  EXPECT=$(recipe expect)
-  if [ -n "$EXPECT" ]; then
-    EXPECT_IN=$RUN_ALL
-    [ -n "$APP_PID" ] && EXPECT_IN=$APP_OUT
-    if wait_for_text "$EXPECT_IN" 10 "$EXPECT"; then
-      echo "PASS output contains \"$EXPECT\""
+  # expect can be one string or a list, and every item must appear.
+  EXPECT_IN=$RUN_ALL
+  [ -n "$APP_PID" ] && EXPECT_IN=$APP_OUT
+  while IFS= read -r want; do
+    [ -z "$want" ] && continue
+    if wait_for_text "$EXPECT_IN" 10 "$want"; then
+      echo "PASS output contains \"$want\""
     else
-      echo "FAIL output does not contain \"$EXPECT\""
+      echo "FAIL output does not contain \"$want\""
       echo "--- output"
       tail -20 "$EXPECT_IN"
       FAILED=1
     fi
-  fi
+  done < <(recipe expect)
 
   check_agent_connected "$APP_PID"
   report_agent_errors
@@ -380,17 +381,23 @@ fi
 echo "PASS app started on port $PORT"
 
 # Request one route and check for a 2xx response. A failing required route
-# fails the test; a failing optional route is only a warning.
+# fails the test; a failing optional route is only a warning. A route is a
+# path, which is requested with GET, or a method and a path, e.g. "POST /query".
 check_route() {
-  local route=$1 required=$2 code
-  code=$(curl -s -m 10 -o /dev/null -w '%{http_code}' "http://localhost:$PORT$route")
+  local spec=$1 required=$2 method=GET route code
+  route=$spec
+  if [[ "$spec" =~ ^(GET|POST|PUT|PATCH|DELETE)[[:space:]]+(.+)$ ]]; then
+    method=${BASH_REMATCH[1]}
+    route=${BASH_REMATCH[2]}
+  fi
+  code=$(curl -s -m 10 -X "$method" -o /dev/null -w '%{http_code}' "http://localhost:$PORT$route")
   if [[ "$code" =~ ^2 ]]; then
-    echo "PASS route $route $code"
+    echo "PASS route $method $route $code"
   elif [ "$required" = 1 ]; then
-    echo "FAIL route $route $code"
+    echo "FAIL route $method $route $code"
     FAILED=1
   else
-    echo "WARN optional route $route $code"
+    echo "WARN optional route $method $route $code"
   fi
 }
 
@@ -410,7 +417,7 @@ check_alive() {
 }
 
 # Required routes must all return 2xx, and the app must survive them.
-for r in $(recipe routes); do check_route "$r" 1; done
+while IFS= read -r r; do [ -n "$r" ] && check_route "$r" 1; done < <(recipe routes)
 check_alive "required routes"
 ALIVE=$?
 
@@ -422,7 +429,7 @@ check_agent_connected "$APP_PID"
 # Optional routes are only warnings, but if one crashes the app, that's a
 # failure. Skipped if the app already died on the required routes.
 if [ "$ALIVE" = 0 ]; then
-  for r in $(recipe optional_routes); do check_route "$r" 0; done
+  while IFS= read -r r; do [ -n "$r" ] && check_route "$r" 0; done < <(recipe optional_routes)
   [ -n "$(recipe optional_routes)" ] && check_alive "optional routes"
 fi
 

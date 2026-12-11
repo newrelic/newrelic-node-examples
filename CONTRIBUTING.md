@@ -27,7 +27,13 @@ The `update-example` [Claude Code](https://docs.claude.com/en/docs/claude-code/o
 1. Install Claude Code: `npm install -g @anthropic-ai/claude-code`.
 2. Sign in to GitHub with `gh auth login`. You need write access to this repository, because the skill pushes its branch to `origin`.
 3. Use the current Node.js LTS.
-4. Make your New Relic license key available, either by exporting `NEW_RELIC_LICENSE_KEY` or by putting it in the app's `.env` (copy `env.sample`).
+4. Make your New Relic license key available, either by exporting `NEW_RELIC_LICENSE_KEY` or by putting it in the app's `.env` (copy `env.sample`). The smoke test reads only the app's own `.env`, never one in the repo root. To use a `.env` in the repo root, load it into your shell from the repo root:
+
+   ```sh
+   set -a; source .env; set +a
+   ```
+
+   This exports every variable in that file, so the update commands below can see them. Run it **once in each terminal you use to update the examples**, before you run the update. A new terminal needs it again. The variables last only for that terminal session, so you can run several updates in the same terminal after running it once.
 5. Start Docker Desktop and sign in. Apps that list `services` in their `smoke-test.json` (such as Postgres or Mongo) run them with `docker compose`. On New Relic machines, Docker Desktop requires you to sign in with an account in the `newrelic` organization. If you aren't signed in, image pulls fail with `Sign in to continue using Docker Desktop` and the smoke test can't start the app's services.
 
 ### Run it

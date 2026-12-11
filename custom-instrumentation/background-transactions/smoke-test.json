@@ -1,0 +1,12 @@
+{
+  "run": ["npm start"],
+  "expect": "done",
+  "port": null,
+  "env_file": ".env",
+  "secrets": ["NEW_RELIC_LICENSE_KEY"],
+  "routes": [],
+  "optional_routes": [],
+  "services": [],
+  "ci": "worker",
+  "notes": "Not an HTTP server: index.js runs four background transactions (basic, grouped, result, promise), logs their results, then shuts down the agent and exits 0, so npm start is run to completion with run. The results array includes 'done' from the promise and result transactions."
+}

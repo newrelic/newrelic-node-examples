@@ -1,0 +1,23 @@
+{
+  "start": "npm start",
+  "port": 3000,
+  "env_file": null,
+  "secrets": ["NEW_RELIC_LICENSE_KEY"],
+  "routes": [
+    "/publish?msg=hello",
+    "/publish?msg=goodbye",
+    "/",
+    "/",
+    "/publish?msg=hello+again",
+    "/publish?msg=goodbye+again",
+    "/purge",
+    "/subscribe",
+    "/publish?msg=hello+yet+again",
+    "/publish?msg=goodbye+yet+again",
+    "/"
+  ],
+  "optional_routes": [],
+  "services": [],
+  "ci": "full",
+  "notes": "Follows the README's requests in order: publish two messages, fetch them, publish two and purge them, subscribe, publish two more, then fetch what the subscription processed. The order matters because the message queue is simulated in memory. npm start doesn't load an env file and newrelic.js has a placeholder license key, so NEW_RELIC_LICENSE_KEY must be exported in the environment. The README's cd path (messaging-app) is out of date, and the handlers read the queue from a 'queue' query parameter although the README calls it 'queueName', so the default 'main' queue is used throughout."
+}
