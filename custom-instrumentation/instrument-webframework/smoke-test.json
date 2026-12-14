@@ -1,0 +1,11 @@
+{
+  "start": "npm start",
+  "port": 3000,
+  "env_file": null,
+  "secrets": ["NEW_RELIC_LICENSE_KEY"],
+  "routes": ["/api/users", "/home"],
+  "optional_routes": [],
+  "services": [],
+  "ci": "full",
+  "notes": "npm start doesn't load an env file and newrelic.js has a placeholder license key, so NEW_RELIC_LICENSE_KEY must be exported in the environment. The port is hardcoded to 3000."
+}

@@ -1,10 +1,10 @@
-# OpenTelemetry Example AMQP Application
+# Hybrid Agent AMQP Example Application
 
-This is an example app that uses the [New Relic agent](https://github.com/newrelic/node-newrelic) in the opentelemetry bridge mode with AMQP (`rabbitmq`).
+This is an example app that uses the [New Relic agent](https://github.com/newrelic/node-newrelic) as a [Hybrid Agent](../README.md) with AMQP (`rabbitmq`).
 
 ## Setup
 
-**Note**: This is used to demonstrate behavior between the New Relic Node.js agent in opentelemetry bridge.
+**Note**: This is used to demonstrate behavior of the New Relic Node.js agent with the Hybrid Agent enabled.
 
 Requirements:
 

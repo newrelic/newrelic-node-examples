@@ -1,0 +1,18 @@
+{
+  "start": "npm start",
+  "port": 3000,
+  "env_file": ".env",
+  "secrets": ["NEW_RELIC_LICENSE_KEY"],
+  "routes": [
+    "POST /custom-attribute",
+    "POST /custom-attributes",
+    "POST /custom-span-attribute",
+    "POST /custom-span-attributes",
+    "POST /custom-event",
+    "POST /custom-metric"
+  ],
+  "optional_routes": [],
+  "services": [],
+  "ci": "full",
+  "notes": "Every route is a POST, matching the README, and none needs a request body."
+}
