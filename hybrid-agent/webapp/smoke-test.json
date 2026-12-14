@@ -1,0 +1,12 @@
+{
+  "start": "npm start",
+  "port": 3000,
+  "env_file": ".env",
+  "secrets": ["NEW_RELIC_LICENSE_KEY"],
+  "routes": ["/users", "/users/1", "/users/1/projects", "/projects/1"],
+  "optional_routes": ["/fetch", "/http"],
+  "services": ["db"],
+  "setup": ["npm run db:migrate", "npm run db:seed"],
+  "ci": "full",
+  "notes": "Postgres runs from docker-compose.yml on port 5436, and setup migrates and seeds it once; the ID routes assume a freshly seeded database, since reseeding gives new IDs. /fetch and /http call jsonplaceholder.typicode.com (on New Relic machines, set NODE_OPTIONS=--use-system-ca), and the -dt routes need the second server on port 3001 (npm run start:server2), so they are optional or left out."
+}

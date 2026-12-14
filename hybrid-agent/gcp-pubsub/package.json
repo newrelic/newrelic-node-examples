@@ -14,6 +14,6 @@
   },
   "dependencies": {
     "@google-cloud/pubsub": "^5.1.0",
-    "newrelic": "^12.21.0"
+    "newrelic": "^14.14.0"
   }
 }

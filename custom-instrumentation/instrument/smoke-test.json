@@ -1,0 +1,12 @@
+{
+  "run": ["npm start"],
+  "expect": ["[NEWRELIC] instrumenting job-queue", "Callback job done", "Promise job done"],
+  "port": null,
+  "env_file": ".env",
+  "secrets": ["NEW_RELIC_LICENSE_KEY"],
+  "routes": [],
+  "optional_routes": [],
+  "services": [],
+  "ci": "worker",
+  "notes": "Follows the README: npm start loads instrumentation.js first, runs jobs through the instrumented job-queue, shuts down the agent and exits 0. The three console lines the README says to expect (the instrumentation message and both job results) must appear."
+}
