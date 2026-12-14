@@ -1,0 +1,16 @@
+{
+  "start": "npm start",
+  "port": 3000,
+  "env_file": ".env",
+  "secrets": ["NEW_RELIC_LICENSE_KEY"],
+  "routes": [
+    "POST /callback-segment",
+    "POST /promise-segment",
+    "POST /async-segment",
+    "POST /sync-assign-segment"
+  ],
+  "optional_routes": [],
+  "services": [],
+  "ci": "full",
+  "notes": "Every route is a POST, matching the README, and none needs a request body."
+}
