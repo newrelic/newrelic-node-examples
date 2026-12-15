@@ -1,0 +1,11 @@
+{
+  "start": "npm start",
+  "port": 8080,
+  "env_file": ".env",
+  "secrets": ["NEW_RELIC_LICENSE_KEY", "NEW_RELIC_APP_NAME"],
+  "routes": ["/"],
+  "optional_routes": [],
+  "services": [],
+  "ci": "full",
+  "notes": "Built for Cloud Run but runs locally as a plain Express app; newrelic.js has no app_name, so NEW_RELIC_APP_NAME must be in .env (env.sample sets it). npm start also opens the inspector on port 9229, and newrelic.js logs at trace level."
+}

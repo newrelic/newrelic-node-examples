@@ -1,0 +1,13 @@
+{
+  "start": "npm start",
+  "ready": "Server listening on port 3000",
+  "run": ["npm run traffic"],
+  "port": null,
+  "env_file": null,
+  "secrets": ["NEW_RELIC_LICENSE_KEY"],
+  "routes": [],
+  "optional_routes": [],
+  "services": [],
+  "ci": "worker",
+  "notes": "Follows the README: npm start runs the server on port 3000, then npm run traffic runs artillery quick against /error/unexpected and then /error/expected. artillery exits 0 even when the app returns errors, so the run passes if both runs finish. The routes randomly throw errors (about 10% per call) and take about 1s, which is the point of the traffic step. npm start doesn't load an env file, so NEW_RELIC_LICENSE_KEY must be exported. Viewing the errors in Errors Inbox needs the New Relic UI."
+}
