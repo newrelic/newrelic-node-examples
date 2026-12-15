@@ -1,0 +1,23 @@
+{
+  "run": [
+    "NEW_RELIC_HOST=${NEW_RELIC_HOST:-collector.newrelic.com} node log-generator.js --help",
+    "NEW_RELIC_HOST=${NEW_RELIC_HOST:-collector.newrelic.com} node log-generator.js --duration 5",
+    "NEW_RELIC_HOST=${NEW_RELIC_HOST:-collector.newrelic.com} node log-generator.js --logtype pino --duration 5",
+    "NEW_RELIC_HOST=${NEW_RELIC_HOST:-collector.newrelic.com} node log-generator.js --interval 100 --count 2 --size 64 --duration 5"
+  ],
+  "expect": [
+    "which logger to use",
+    "\"service\":\"log-generator\"",
+    "\"level\":"
+  ],
+  "port": null,
+  "env_file": null,
+  "secrets": [
+    "NEW_RELIC_LICENSE_KEY"
+  ],
+  "routes": [],
+  "optional_routes": [],
+  "services": [],
+  "ci": "worker",
+  "notes": "The commands follow the README: --help, the default winston run, --logtype pino, and the --interval, --count and --size flags, each finite with --duration 5 (the README default of 0 runs forever). The script defaults NEW_RELIC_HOST to staging-collector.newrelic.com unless it is already set, so each command sets it to the production collector unless NEW_RELIC_HOST is exported (export it for a staging key)."
+}

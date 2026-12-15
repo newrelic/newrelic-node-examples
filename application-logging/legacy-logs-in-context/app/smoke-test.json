@@ -1,0 +1,16 @@
+{
+  "start": "node --env-file=../.env server.js",
+  "port": 3000,
+  "env_file": "../.env",
+  "secrets": [
+    "NEW_RELIC_LICENSE_KEY",
+    "NEW_RELIC_APP_NAME"
+  ],
+  "routes": [
+    "/"
+  ],
+  "optional_routes": [],
+  "services": [],
+  "ci": "skip",
+  "notes": "Skipped for now: upgrading to newrelic 14 also upgrades fastify 3 to 5, which breaks server.js (see issue #410). Change ci back to full once server.js is fixed. No start script and no newrelic.js; the agent is loaded by @newrelic/pino-enricher (or winston-enricher with WINSTON=1) and configured from ../.env (copy ../.env.example, which also sets NEW_RELIC_NO_CONFIG_FILE). The fluentd container in docker-compose.yml only forwards the log file and isn't needed for the smoke test; / delays 2 seconds before responding. Example is marked deprecated in its README."
+}
