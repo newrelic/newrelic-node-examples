@@ -10,7 +10,7 @@
   "author": "",
   "license": "MIT",
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "dependencies": {
     "@opentelemetry/instrumentation": "^0.222.0",

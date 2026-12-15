@@ -14,7 +14,7 @@
   "author": "",
   "license": "MIT",
   "engines": {
-    "node": ">=21.0.0"
+    "node": ">=22.0.0"
   },
   "dependencies": {
     "@opentelemetry/api": "^1.9.0",

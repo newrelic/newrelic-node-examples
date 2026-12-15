@@ -18,7 +18,7 @@ Queries are any action that manipulate or fetch data using a specialized query l
 2. Navigate to this example's sub directory.
 
    ```
-   cd newrelic-node-examples/custom-instrumentation/instrument-datastore
+   cd newrelic-node-examples/custom-instrumentation/instrument-api/instrument-datastore
    ```
 3. Install dependencies and run application.
 
