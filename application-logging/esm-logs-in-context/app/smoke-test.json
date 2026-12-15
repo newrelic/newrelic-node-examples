@@ -1,0 +1,11 @@
+{
+  "start": "npm start",
+  "port": 3000,
+  "env_file": null,
+  "secrets": ["NEW_RELIC_LICENSE_KEY"],
+  "routes": ["/"],
+  "optional_routes": [],
+  "services": [],
+  "ci": "full",
+  "notes": "npm start doesn't load an env file (../env.example is only used by docker compose), so NEW_RELIC_LICENSE_KEY must be exported in the environment; app_name falls back to 'Your App Name' from newrelic.cjs unless NEW_RELIC_APP_NAME is set. / logs a winston message that the agent forwards with logs-in-context metadata."
+}

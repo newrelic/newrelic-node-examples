@@ -9,7 +9,7 @@
 process.env.NEW_RELIC_NO_CONFIG_FILE = true
 process.env.NEW_RELIC_APP_NAME = 'log-generator'
 // process.env.NEW_RELIC_LICENSE_KEY = <your-license-key>
-process.env.NEW_RELIC_HOST = 'staging-collector.newrelic.com'
+process.env.NEW_RELIC_HOST = process.env.NEW_RELIC_HOST || 'staging-collector.newrelic.com'
 process.env.NEW_RELIC_LOG_LEVEL = 'info'
 // set the next env var to false to disable all application logging features
 process.env.NEW_RELIC_APPLICATION_LOGGING_ENABLED = true
