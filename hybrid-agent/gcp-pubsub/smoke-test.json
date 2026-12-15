@@ -1,0 +1,11 @@
+{
+  "start": "npm run subscribe",
+  "port": null,
+  "env_file": ".env-s",
+  "secrets": ["NEW_RELIC_LICENSE_KEY", "NEW_RELIC_APP_NAME", "GCP_SUBSCRIPTION"],
+  "routes": [],
+  "optional_routes": [],
+  "services": [],
+  "ci": "install-only",
+  "notes": "No HTTP server: a subscriber (npm run subscribe, .env-s) and a publisher (npm run publish, .env-p, needs GCP_TOPIC) that need a GCP project with the topic and subscription created and Google application default credentials. Agent logs go to subscriber.log and publisher.log, not newrelic_agent.log."
+}
