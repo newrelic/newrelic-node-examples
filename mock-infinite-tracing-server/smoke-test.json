@@ -1,0 +1,25 @@
+{
+  "start": "npm start",
+  "ready": "started at localhost:50051!",
+  "run": [
+    "npm install --prefix ../simple-express-app --silent",
+    "cd ../simple-express-app && NEW_RELIC_APP_NAME=mock-infinite-tracing-check NEW_RELIC_INFINITE_TRACING_TRACE_OBSERVER_HOST=localhost NEW_RELIC_INFINITE_TRACING_TRACE_OBSERVER_PORT=50051 NEW_RELIC_INFINITE_TRACING_TRACE_OBSERVER_INSECURE=true NEW_RELIC_INFINITE_TRACING_SPAN_EVENTS_BATCH_SIZE=1 PORT=3055 node -r newrelic index.js > /dev/null 2>&1 & ok=1; for i in $(seq 1 30); do if curl -fsS http://localhost:3055/named-route > /dev/null; then ok=0; break; fi; sleep 1; done; sleep 10; for i in 1 2 3 4 5; do curl -fsS http://localhost:3055/named-route > /dev/null; sleep 1; done; sleep 10; kill $(lsof -ti :3055); exit $ok"
+  ],
+  "expect": [
+    "recordSpan",
+    "processed"
+  ],
+  "port": null,
+  "env_file": null,
+  "secrets": [
+    "NEW_RELIC_LICENSE_KEY"
+  ],
+  "routes": [],
+  "optional_routes": [],
+  "services": [],
+  "ci": "worker",
+  "notes": "Follows the README: npm start runs the mock gRPC server on port 50051, then simple-express-app (installed here, run with node -r newrelic) is pointed at it through NEW_RELIC_INFINITE_TRACING_TRACE_OBSERVER_* env vars (host localhost, port 50051, insecure) instead of editing newrelic.js, and a few requests are sent. The client sets the span batch size to 1, because the agent only sends a batch once it is full (the default is larger than the few spans this test creates). The test passes when the mock server logs the span stream (recordSpan or recordSpanBatch) and the number of spans processed. The README's error mode (NR_FAILS=true NR_FAIL_N_CALLS=10 node index.js) isn't run. The mock server doesn't use the agent, so the agent log checked is the one simple-express-app writes (the client). The client waits 10 seconds after it answers before sending requests, so the agent has connected and opened its span stream.",
+  "agent_logs": [
+    "../simple-express-app/newrelic_agent.log"
+  ]
+}
