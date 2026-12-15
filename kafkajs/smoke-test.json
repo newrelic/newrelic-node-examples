@@ -1,0 +1,29 @@
+{
+  "start": "npm run start:consumer",
+  "ready": "Consumer is running",
+  "run": [
+    "npm start > /dev/null 2>&1 & ok=1; for i in $(seq 1 30); do if curl -fsS -X POST http://localhost:3000/message -H 'Content-Type: application/json' -d '{\"topic\":\"test-topic\",\"messages\":[{\"key\":\"key1\",\"value\":\"This is a sample message\",\"headers\":{\"x-custom-header\":\"custom-value\"}},{\"key\":\"key1\",\"value\":\"Hello from the other side\"},{\"key\":\"key2\",\"value\":\"Greetings!\"}]}'; then ok=0; break; fi; sleep 1; done; kill $(lsof -ti :3000); exit $ok"
+  ],
+  "expect": [
+    "Handling message This is a sample message from topic: test-topic",
+    "Handling message Hello from the other side from topic: test-topic",
+    "Handling message Greetings! from topic: test-topic"
+  ],
+  "port": null,
+  "env_file": ".env",
+  "secrets": [
+    "NEW_RELIC_LICENSE_KEY"
+  ],
+  "agent_logs": [
+    "newrelic_agent.log",
+    "consumer_agent.log"
+  ],
+  "routes": [],
+  "optional_routes": [],
+  "services": [
+    "zookeeper",
+    "kafka"
+  ],
+  "ci": "worker",
+  "notes": "Follows the README: the consumer (npm run start:consumer, logging to consumer_agent.log) is the long-running process, and the run step starts the producer (npm start), POSTs the README's three-message payload with the custom header to /message, then stops the producer. The test passes when the consumer logs all three messages and both agents connect. The linked producer-to-consumer distributed trace and the consumer transactions need the New Relic UI. Start the broker with docker compose up -d zookeeper kafka first; the compose file pins the confluent images to 7.9.1 (ZooKeeper mode)."
+}
