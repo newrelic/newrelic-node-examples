@@ -23,12 +23,6 @@ exports.config = {
     level: 'trace'
   },
   /**
-   * When true, all request headers except for those listed in attributes.exclude
-   * will be captured for all traces, unless otherwise specified in a destination's
-   * attributes include/exclude lists.
-   */
-  allow_all_headers: true,
-  /**
    * Enables the Hybrid Agent. The agent registers itself as the global
    * OpenTelemetry tracer provider, so spans created with `@opentelemetry/api`
    * become New Relic segments.
