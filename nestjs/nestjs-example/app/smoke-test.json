@@ -1,0 +1,19 @@
+{
+  "start": "export DATABASE_URL=postgresql://postgres:newrelic@localhost:5432/prisma NEW_RELIC_APP_NAME=nestjs-example; npx prisma migrate dev --name init && npm start",
+  "ready": "Nest application successfully started",
+  "run": [
+    "set -e; B=http://localhost:3000; n=smoke$RANDOM; e=$n@example.com; uid=$(curl -fsS -X POST $B/user -H 'Content-Type: application/json' -d \"{\\\"name\\\":\\\"$n\\\",\\\"email\\\":\\\"$e\\\"}\" | jq .id); curl -fsS $B/ > /dev/null; curl -fsS $B/user/$uid > /dev/null; c1=$(curl -fsS -X POST $B/cat -H 'Content-Type: application/json' -d \"{\\\"name\\\":\\\"${n}a\\\",\\\"birthdate\\\":\\\"2023-04-01\\\",\\\"ownerEmail\\\":\\\"$e\\\",\\\"breed\\\":\\\"CatsArePretty\\\"}\" | jq .id); c2=$(curl -fsS -X POST $B/cat -H 'Content-Type: application/json' -d \"{\\\"name\\\":\\\"${n}b\\\",\\\"birthdate\\\":\\\"2023-04-01\\\",\\\"ownerEmail\\\":\\\"$e\\\",\\\"breed\\\":\\\"CatsArePretty\\\"}\" | jq .id); curl -fsS $B/filtered-cats/CatsArePretty | grep -q CatsArePretty; [ \"$(curl -s -o /dev/null -w '%{http_code}' \"$B/filtered-cats/CatsArePretty?please=no\")\" = 403 ]; [ \"$(curl -s -o /dev/null -w '%{http_code}' $B/cat/felix)\" -ge 400 ]; curl -fsS -X DELETE $B/cat/$c1 > /dev/null; curl -fsS -X DELETE $B/cat/$c2 > /dev/null; curl -fsS -X DELETE $B/user/$uid > /dev/null"
+  ],
+  "secrets": [
+    "NEW_RELIC_LICENSE_KEY"
+  ],
+  "port": null,
+  "env_file": null,
+  "routes": [],
+  "optional_routes": [],
+  "services": [
+    "db"
+  ],
+  "ci": "worker",
+  "notes": "Follows the README's docker-compose flow (nestjs-example/entrypoint.sh plus make-requests.sh): prisma migrate dev, npm start, then create a user, say hello, show the user, create two cats, find the cats, get denied with ?please=no (403), trigger a Nest error with /cat/felix, and delete the cats and the user. The start command runs the migration itself because setup only takes npm scripts. The db service needs port 5432 published, which the compose file now does. Requires curl and jq. nest start compiles first, so set STARTUP_TIMEOUT=60. The requests run once, not in the README's loop."
+}
