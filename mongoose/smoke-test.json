@@ -1,0 +1,20 @@
+{
+  "start": "npm start",
+  "port": 3000,
+  "env_file": ".env",
+  "secrets": [
+    "NEW_RELIC_LICENSE_KEY"
+  ],
+  "routes": [
+    "/mongoose"
+  ],
+  "optional_routes": [],
+  "services": [
+    "mongodb"
+  ],
+  "ci": "full",
+  "notes": "Follows the README: docker compose up (mongodb, published on localhost:27019), npm run seed, then npm start and GET /mongoose. The seed step is the recipe's setup, which the update skill runs once after the services start; run it by hand when you use smoke-test.sh directly, or /mongoose returns an empty list.",
+  "setup": [
+    "npm run seed"
+  ]
+}
