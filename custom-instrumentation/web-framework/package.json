@@ -1,0 +1,21 @@
+{
+    "name": "otel-web-framework-app",
+    "version": "1.0.0",
+    "description": "Example app instrumenting a simple web framework with the OpenTelemetry API and the New Relic Hybrid Agent",
+    "main": "index.js",
+    "scripts": {
+        "start": "node -r newrelic -r ./instrumentation.js --env-file .env index.js"
+    },
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "@opentelemetry/api": "^1.10.0",
+        "newrelic": "^14.15.0"
+    },
+    "devDependencies": {
+        "@newrelic/eslint-config": "^0.4.0"
+    },
+    "engines": {
+        "node": ">=22.16.0"
+    }
+}
