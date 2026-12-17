@@ -1,0 +1,17 @@
+{
+  "start": "export NEW_RELIC_APP_NAME=${NEW_RELIC_APP_NAME:-nextjs-app-router}; npm run build && npm start",
+  "env_file": ".env",
+  "secrets": [
+    "NEW_RELIC_LICENSE_KEY"
+  ],
+  "services": [],
+  "ci": "worker",
+  "notes": "Follows the README: copy .env.sample to .env (.env.sample already sets NEW_RELIC_APP_NAME, but the smoke test only copies env.sample or .example files, so on a runner it creates .env with just the license key; the start command therefore sets NEW_RELIC_APP_NAME to nextjs-app-router unless it is exported), npm run build, npm start, then run ./scripts/smoke-test.sh against the running server (BASE_URL points it at the server the smoke test started, so the script doesn't start its own). The script checks the status and a marker string for /, /repos, /repos/vercel/next.js, /users/vercel, the repo not-found page (200) and the user not-found page (404), and exits non-zero on any failure. The build runs inside the startup wait, so set STARTUP_TIMEOUT=180. The dynamic routes call the live GitHub API, so they need network access and can fail on unauthenticated rate limits (set GITHUB_TOKEN to raise them).",
+  "ready": "Ready in",
+  "run": [
+    "BASE_URL=http://localhost:3000 ./scripts/smoke-test.sh"
+  ],
+  "port": null,
+  "routes": [],
+  "optional_routes": []
+}
