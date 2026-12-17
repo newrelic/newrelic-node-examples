@@ -12,7 +12,7 @@ This folder contains example applications that add custom instrumentation to an 
 These examples patch a small example library and record its work with the OpenTelemetry tracing API. The Hybrid Agent turns those spans into New Relic transactions and segments. Each one replaces one of the [`instrument*` API examples](./instrument-api) and instruments the same example library, so you can compare the two side by side.
 
 * [Job Queue](./job-queue): A simple job queue instrumented with `INTERNAL` spans. Shows how to time library methods and use `context.bind` to keep queued callbacks in the transaction that scheduled them.
-* [Datastore](./datastore): A toy datastore instrumented with `CLIENT` spans and database attributes.
+* [Datastore](./datastore): A toy SQL-like datastore instrumented with `CLIENT` spans. Shows which `db.*` and `server.*` attributes make the agent record a span as a datastore query, and how to record a batch of queries.
 * [Web Framework](./web-framework): A hypothetical web framework instrumented with `SERVER` spans.
 * [Messaging](./messaging): A toy messaging library instrumented with `PRODUCER` and `CONSUMER` spans.
 
