@@ -16,6 +16,8 @@ services:
     image: postgres:15
     expose:
       - "5432"
+    ports:
+      - "5432:5432"
     # Let's show the SQL queries, for illustrative purposes
     command: ["postgres", "-c", "log_statement=all"]
     environment:
