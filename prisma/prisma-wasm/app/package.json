@@ -7,13 +7,16 @@
   },
   "dependencies": {
     "@prisma/client": "4.7.1",
-    "express": "4.21.0",
-    "newrelic": "^11.19.0"
+    "express": "^5.3.0",
+    "newrelic": "^14.16.0"
   },
   "devDependencies": {
     "prisma": "4.7.1"
   },
   "prisma": {
     "seed": "node prisma/seed.js"
+  },
+  "engines": {
+    "node": ">=22.16.0"
   }
 }
