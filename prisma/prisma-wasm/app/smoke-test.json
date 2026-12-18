@@ -1,0 +1,19 @@
+{
+  "start": "export DATABASE_URL=postgresql://postgres:newrelic@localhost:5432/prisma NEW_RELIC_APP_NAME=${NEW_RELIC_APP_NAME:-prisma-example}; npx prisma migrate dev --name init && node prisma/seed.js && npm run dev",
+  "ready": "Server ready at",
+  "run": [
+    "set -e; B=http://localhost:3000; n=smoke$RANDOM; e=$n@example.com; uid=$(curl -fsS -X POST $B/signup -H 'Content-Type: application/json' -d \"{\\\"name\\\":\\\"$n\\\",\\\"email\\\":\\\"$e\\\"}\" | jq .id); curl -fsS $B/users | jq -e 'length > 0' > /dev/null; pid=$(curl -fsS -X POST $B/post -H 'Content-Type: application/json' -d \"{\\\"title\\\":\\\"${n} title\\\",\\\"content\\\":\\\"${n} content\\\",\\\"authorEmail\\\":\\\"$e\\\"}\" | jq .id); curl -fsS $B/post/$pid | jq -e '.id != null' > /dev/null; curl -fsS $B/user/$uid/drafts | jq -e 'length > 0' > /dev/null; curl -fsS -X PUT $B/post/$pid/views | jq -e 'has(\"error\") | not' > /dev/null; curl -fsS -X PUT $B/publish/$pid | jq -e 'has(\"error\") | not' > /dev/null; curl -fsS $B/feed | jq -e 'length > 0' > /dev/null; curl -fsS \"$B/feed?searchString=prisma&take=2&skip=0&orderBy=desc\" > /dev/null; curl -fsS -X DELETE $B/post/$pid > /dev/null"
+  ],
+  "port": null,
+  "env_file": null,
+  "secrets": [
+    "NEW_RELIC_LICENSE_KEY"
+  ],
+  "routes": [],
+  "optional_routes": [],
+  "services": [
+    "db"
+  ],
+  "ci": "worker",
+  "notes": "Follows the README's docker compose flow (entrypoint.sh plus make-requests.sh), run once: prisma migrate dev and node prisma/seed.js, then sign up a user, list users, create a post, show the post and the user's drafts, add a view, publish, show the feed (plain and with searchString, take, skip and orderBy), and delete the post. The views and publish responses are checked for an error field, because the app answers 200 even when an update fails. The start command runs the migration steps itself because setup only takes npm scripts. The db service needs port 5432 published, which the compose file now does. Requires curl and jq. Only one of the prisma examples can run at a time, because they share port 5432 and 3000."
+}
