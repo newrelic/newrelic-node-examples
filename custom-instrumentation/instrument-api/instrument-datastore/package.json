@@ -10,7 +10,7 @@
     "license": "ISC",
     "dependencies": {
         "fastify": "^5.12.8",
-        "newrelic": "^14.14.0"
+        "newrelic": "^14.16.0"
     },
     "devDependencies": {
         "eslint": "^9.8.0",
