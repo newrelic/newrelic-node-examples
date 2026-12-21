@@ -1,0 +1,11 @@
+{
+  "start": "npm start",
+  "port": 3000,
+  "env_file": ".env",
+  "secrets": ["NEW_RELIC_LICENSE_KEY"],
+  "routes": ["/api/users", "/home"],
+  "optional_routes": [],
+  "services": [],
+  "ci": "full",
+  "notes": "The port is hardcoded to 3000 in index.js. newrelic.js turns off the agent's http instrumentation, so each request's transaction comes from the OpenTelemetry SERVER span in instrumentation.js and should be named from http.route (GET /api/users, GET /home)."
+}

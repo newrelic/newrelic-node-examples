@@ -13,7 +13,7 @@ These examples patch a small example library and record its work with the OpenTe
 
 * [Job Queue](./job-queue): A simple job queue instrumented with `INTERNAL` spans. Shows how to time library methods and use `context.bind` to keep queued callbacks in the transaction that scheduled them.
 * [Datastore](./datastore): A toy SQL-like datastore instrumented with `CLIENT` spans. Shows which `db.*` and `server.*` attributes make the agent record a span as a datastore query, and how to record a batch of queries.
-* [Web Framework](./web-framework): A hypothetical web framework instrumented with `SERVER` spans.
+* [Web Framework](./web-framework): A hypothetical web framework instrumented with a `SERVER` span for each request and `INTERNAL` spans for middleware, route handlers, and views. Shows how to start and name a web transaction, continue a distributed trace, and why to turn off the agent's `http` instrumentation.
 * [Messaging](./messaging): A toy messaging library instrumented with `PRODUCER` and `CONSUMER` spans.
 
 ### Choosing a span kind
@@ -31,7 +31,7 @@ The Hybrid Agent decides what kind of New Relic telemetry to create from a span'
 
 [^conglomerate]: `instrumentConglomerate` was for all-in-one modules that implement several kinds of service, such as a client for both a database and a message queue. OpenTelemetry doesn't need a separate pattern for this: give each operation the span kind and attributes that fit it, following the matching example above.
 
-If a span is missing a required attribute, the agent falls back to a generic rule for that span kind. For example, a `CLIENT` span without the `db.*` and `server.*` attributes is recorded as an external call, not a datastore query. `INTERNAL`, `CLIENT`, and `PRODUCER` spans only create segments when a transaction is already active.
+If a span is missing a required attribute, the agent falls back to a generic rule for that span kind. For example, a `CLIENT` span without the `db.*` and `server.*` attributes is recorded as an external call, not a datastore query. `INTERNAL`, `CLIENT`, and `PRODUCER` spans only create segments when a transaction is already active. `SERVER` and `CONSUMER` spans only start a transaction when none is active. If one is, for example because the agent's `http` instrumentation already started a transaction for the request, they're recorded as segments in it instead.
 
 ### Getting started
 

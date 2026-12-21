@@ -2,6 +2,9 @@
 
 This is an example app that uses the [newrelic.instrumentWebframework](https://newrelic.github.io/node-newrelic/API.html#instrumentWebframework) and associated [WebFramework shim API](https://newrelic.github.io/node-newrelic/WebFrameworkShim.html) to instrument a hypothetical web framework that has similar concepts to popular web frameworks, such as Express or Restify.
 
+> [!WARNING]
+> We are planning to deprecate `newrelic.instrumentWebframework` in Node.js agent v15 or later. The [Web Framework example](../../web-framework) instruments the same Simple Framework with the OpenTelemetry API and the [Hybrid Agent](../../../hybrid-agent) instead, and compares the two approaches.
+
 ## What to Record
 
 Web framework instrumentation will generally be responsible for the following:
@@ -105,7 +108,7 @@ npm start
 
 The application consists of the following files.
 
-* [`simple-framework.js`](./simple-framework.js): a webframework called Simple Framework with basic routing and middleware functionality.
+* [`simple-framework.js`](./simple-framework.js): a webframework called Simple Framework with basic routing and middleware functionality. It's the same module as in the [OpenTelemetry Web Framework example](../../web-framework).
 * [`index.js`](./index.js): a simple app that makes use of the simple framework.
 * [`instrumentation.js`](./instrumentation.js): all of the New Relic instrumentation is in here. The `npm start` command loads this module first.
 * [`newrelic.js`](./newrelic.js): a basic, sample New Relic configuration.
