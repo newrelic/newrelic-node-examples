@@ -2,6 +2,9 @@
 
 This is an example app that uses the [newrelic.instrumentMessages](https://newrelic.github.io/node-newrelic/API.html#instrumentMessages) and associated [messaging shim API](https://newrelic.github.io/node-newrelic/MessageShim.html) to instrument a toy messaging library called Nifty Messages.
 
+> [!WARNING]
+> We are planning to deprecate `newrelic.instrumentMessages` in Node.js agent v15 or later. The [Messaging example](../../messaging) instruments the same Nifty Messages library with the OpenTelemetry API and the [Hybrid Agent](../../../hybrid-agent) instead, and compares the two approaches.
+
 ## Introduction
 
 Modules that interact with message brokers will typically provide:
@@ -156,7 +159,7 @@ called method 'getMessage'
 
 The application consists of the following files.
 
-* [`nifty-messages.js`](./nifty-messages.js): a toy messaging app called Nifty Messages that exposes four prototypical methods, `publish`, `purge`, `subscribe`, and `getMessage`.
+* [`nifty-messages.js`](./nifty-messages.js): a toy messaging app called Nifty Messages that exposes four prototypical methods, `publish`, `purge`, `subscribe`, and `getMessage`. It's the same module as in the [OpenTelemetry Messaging example](../../messaging).
 * [`index.js`](./index.js): a simple Express app that makes use of the toy messaging app.
 * [`instrumentation.js`](./instrumentation.js): all of the New Relic instrumentation is in here. The `npm start` command loads this module first.
 * [`newrelic.js`](./newrelic.js): a basic, sample New Relic configuration.

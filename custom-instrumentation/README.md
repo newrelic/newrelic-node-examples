@@ -14,7 +14,7 @@ These examples patch a small example library and record its work with the OpenTe
 * [Job Queue](./job-queue): A simple job queue instrumented with `INTERNAL` spans. Shows how to time library methods and use `context.bind` to keep queued callbacks in the transaction that scheduled them.
 * [Datastore](./datastore): A toy SQL-like datastore instrumented with `CLIENT` spans. Shows which `db.*` and `server.*` attributes make the agent record a span as a datastore query, and how to record a batch of queries.
 * [Web Framework](./web-framework): A hypothetical web framework instrumented with `SERVER` spans.
-* [Messaging](./messaging): A toy messaging library instrumented with `PRODUCER` and `CONSUMER` spans.
+* [Messaging](./messaging): A toy messaging library instrumented with `PRODUCER` and `CONSUMER` spans. Shows how to record publishing and getting a message as segments, and how to start a message transaction for each message delivered to a subscriber.
 
 ### Choosing a span kind
 
@@ -25,8 +25,8 @@ The Hybrid Agent decides what kind of New Relic telemetry to create from a span'
 | `newrelic.instrument` | `INTERNAL` | none | A generic segment in the active transaction |
 | `newrelic.instrumentDatastore` | `CLIENT` | `db.system.name` (or `db.system`), `server.address`, `server.port` | A datastore segment |
 | `newrelic.instrumentWebframework` | `SERVER` | `http.request.method` (or `http.method`) | A web transaction |
-| `newrelic.instrumentMessages` (produce) | `PRODUCER` | `messaging.system`, `messaging.operation`, `messaging.destination.name` | A message producer segment |
-| `newrelic.instrumentMessages` (consume) | `CONSUMER` | `messaging.system`, `messaging.operation`, `messaging.destination.name` | A message transaction |
+| `newrelic.instrumentMessages` (produce) | `PRODUCER` | `messaging.system`, `messaging.operation.name` (or `messaging.operation`), `messaging.destination.name` | A message producer segment |
+| `newrelic.instrumentMessages` (consume) | `CONSUMER` | `messaging.system`, `messaging.operation.name` (or `messaging.operation`), `messaging.destination.name` | A message transaction, or a segment if a transaction is already active |
 | `newrelic.instrumentConglomerate`[^conglomerate] | Any of the above | Depends on the span kind | Depends on the span kind |
 
 [^conglomerate]: `instrumentConglomerate` was for all-in-one modules that implement several kinds of service, such as a client for both a database and a message queue. OpenTelemetry doesn't need a separate pattern for this: give each operation the span kind and attributes that fit it, following the matching example above.

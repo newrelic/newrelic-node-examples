@@ -1,0 +1,23 @@
+{
+  "start": "npm start",
+  "port": 3000,
+  "env_file": ".env",
+  "secrets": ["NEW_RELIC_LICENSE_KEY"],
+  "routes": [
+    "/publish?msg=hello",
+    "/publish?msg=goodbye",
+    "/",
+    "/",
+    "/publish?msg=hello+again",
+    "/publish?msg=goodbye+again",
+    "/purge",
+    "/subscribe",
+    "/publish?msg=hello+yet+again",
+    "/publish?msg=goodbye+yet+again",
+    "/"
+  ],
+  "optional_routes": [],
+  "services": [],
+  "ci": "full",
+  "notes": "Follows the README's requests in order: publish two messages, fetch them, publish two and purge them, subscribe, publish two more, then fetch what the subscription processed. The order matters because the message queue is simulated in memory. Each message delivered to the subscription should create its own OtherTransaction/Message/nifty-messages/process/Named/main transaction, separate from the /publish web transaction."
+}
