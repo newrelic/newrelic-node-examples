@@ -29,14 +29,14 @@ app.get('/publish', (req, res) => {
   const msg = req.query.msg
   const queueName = req.query.queue || 'main'
   client.publish(queueName, msg, () => {
-    res.send([`Published message: ${msg}`])
+    res.json([`Published message: ${msg}`])
   })
 })
 
 app.get('/purge', (req, res) => {
   const queueName = req.query.queue || 'main'
   client.purge(queueName, () => {
-    res.send([`Purged queue: ${queueName}`])
+    res.json([`Purged queue: ${queueName}`])
   })
 })
 
@@ -59,7 +59,7 @@ app.get('/', (req, res) => {
       }
       messagesFromSub[queueName] = []
     }
-    res.send(reply)
+    res.json(reply)
   })
 })
 
@@ -68,7 +68,7 @@ app.get('/subscribe', (req, res) => {
   client.subscribe(
     queueName,
     () => {
-      res.send([`Subscribed to queue ${queueName}`])
+      res.json([`Subscribed to queue ${queueName}`])
     },
     function consumeMessage(msg) {
       if (messagesFromSub[queueName] === undefined) {
