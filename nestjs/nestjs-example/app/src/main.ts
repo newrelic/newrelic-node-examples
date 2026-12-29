@@ -1,7 +1,6 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { WINSTON_MODULE_NEST_PROVIDER } from 'nest-winston';
-import { PrismaService } from './prisma.service';
 import { NestFastifyApplication, FastifyAdapter } from '@nestjs/platform-fastify';
 
 async function bootstrap() {
@@ -23,8 +22,8 @@ async function bootstrap() {
     });
   }
   app.useLogger(app.get(WINSTON_MODULE_NEST_PROVIDER));
-  const prismaService = app.get(PrismaService);
-  await prismaService.enableShutdownHooks(app)
+  // Runs onModuleDestroy (which disconnects Prisma) on SIGINT/SIGTERM.
+  app.enableShutdownHooks();
   await app.listen(3000);
 }
 bootstrap();
