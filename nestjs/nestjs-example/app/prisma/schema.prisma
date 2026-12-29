@@ -5,9 +5,10 @@ generator client {
   provider = "prisma-client-js"
 }
 
+// The connection URL is set in prisma.config.ts (for the CLI) and passed to
+// the driver adapter in src/prisma.service.ts (for the app).
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 model User {

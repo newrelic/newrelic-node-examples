@@ -1,4 +1,4 @@
-This is an example of an instrumented Nest.js app, using Prisma and Winston.
+This is an example of an instrumented NestJS app, using Prisma and Winston.
 
 Get it running:
 
