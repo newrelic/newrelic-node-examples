@@ -5,9 +5,10 @@
 #
 # Usage: update-all.sh [app-dir ...]
 #
-# With no arguments, every app with a smoke-test.json is updated. Apps run one
-# at a time, because many listen on the same port and each run switches git
-# branches. A failed run doesn't stop the others. Each app's output is saved
+# With no arguments, every app with a smoke-test.json is updated, except apps
+# whose recipe has ci=skip (the same apps the Update Examples workflow skips).
+# Apps run one at a time, because many listen on the same port and each run
+# switches git branches. A failed run doesn't stop the others. Each app's output is saved
 # to a log, and the script ends with one summary line per app. Exits 1 if any
 # run failed (an opened issue counts as a successful run).
 
@@ -19,9 +20,13 @@ APPS=()
 if [ $# -gt 0 ]; then
   APPS=("$@")
 else
-  while IFS= read -r dir; do
-    APPS+=("$dir")
-  done < <(find . -name smoke-test.json -not -path '*/node_modules/*' -exec dirname {} \; | sed 's|^\./||' | sort)
+  while IFS= read -r f; do
+    if [ "$(node -p "require('./$f').ci")" = skip ]; then
+      echo "Skipping ${f%/smoke-test.json}: ci=skip"
+      continue
+    fi
+    APPS+=("${f%/smoke-test.json}")
+  done < <(find . -name smoke-test.json -not -path '*/node_modules/*' | sed 's|^\./||' | sort)
 fi
 
 if [ ${#APPS[@]} -eq 0 ]; then
