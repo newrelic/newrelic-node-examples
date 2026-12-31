@@ -21,6 +21,7 @@ The skill runs without permission prompts, so the commands it uses are pre-appro
 
 1. Run `git status --short -- $ARGUMENTS/package.json`. If it shows changes, stop and report that the app's `package.json` has uncommitted changes, probably left over from an earlier run. The baseline has to run on the committed dependencies.
 2. Read the app's `smoke-test.json`. If it doesn't exist, stop and report that the app needs a `smoke-test.json` before it can be updated. Don't create one; they're written by hand (format below).
+   If its `ci` is `skip`, stop and report that the app is skipped, quoting its `notes`. Don't upgrade it or open a PR or issue.
 3. If the recipe lists `services` (Mongo, Kafka, etc.), start them from the app's compose file. It's `docker-compose.yml` in the app directory, or in its parent directory for apps under an `app/` subdirectory. Call it `<compose-file>` below.
    1. Run `docker compose -f <compose-file> ps --status running --services`. If any of the recipe's services is listed, stop and report that it was already running. A service started before the run may have stale data, and stopping it at the end would stop someone else's container.
    2. Start only the recipe's services, not the whole file, since some compose files also run the app: `docker compose -f <compose-file> up -d --wait <service> ...`. If this fails because a port is already in use, stop and report which port. If it fails with `Sign in to continue using Docker Desktop`, stop and report that Docker Desktop needs to be signed in (see CONTRIBUTING.md).
